@@ -6,24 +6,19 @@ from typing import Dict, Any
 from datetime import datetime
 import random
 
-# --- 1. FastAPI App Initialization ---
 app = FastAPI(
-    title="Traductor Directo: Agente a Wansoft (Todo Empanadas - v1)",
-    description="Recibe órdenes como diccionarios, las traduce y las envía. Sin clases Pydantic.",
-    version="1.0.0",
+    title="Traductor: Output Agente a Wansoft (Todo Empanadas)",
+    description="Recibe órdenes como diccionarios, las traduce y las envía.",
+    version="0.0.1",
 )
 
-# --- 2. Configuration & Credentials ---
 WANSOFT_STORE_ID = "6410"
 WANSOFT_PASSWORD = "7aGCA237AD"
 WANSOFT_API_URL = "https://integra.wansoft.app/IntegrationsWebApi/API/ThirdPartyWebhook"
 WANSOFT_BRANCH_CODE = "RIKOMX AGENTE"
 
-# --- 3. The Core Translator: ID & Modifier Mappings ---
-# This remains the heart of the service.
 ID_MAPPING = {
     "acelga_con_queso": "EIN001",
-    "atun_con_queso": "EIN002",
     "carne_con_queso": "EIN003",
     "carne_dulce": "EIN004",
     "carne_picante": "EIN005",
@@ -31,7 +26,6 @@ ID_MAPPING = {
     "champiñones_con_queso": "EIN008",
     "chistorra_con_queso": "EIN009",
     "chorizo_argentino_con_queso": "EIN010",
-    "empanada_gobernador": "EINGO",
     "empanada_quesolovers": "EMPAQLVS",
     "empapizza": "ALIMENTOS",
     "humita": "EIN012",
@@ -80,23 +74,10 @@ SODA_MODIFIER_MAPPING = {
     # "soda:agua_mineral": "MB009",
 }
 
-# --- 4. API Endpoints ---
-
-
 @app.get("/", tags=["Status"])
 async def root():
     return {"message": "Wansoft Integration API (Simplified) is running!"}
 
-
-# ---
-# Endpoint: /crear-orden-wansoft/
-# Purpose: The one and only endpoint needed. It receives any valid JSON,
-#          treats it as a dictionary, and performs the translation.
-# How to Call: POST request with the agent's order JSON in the body.
-#
-# --- REQUEST BODY EXAMPLE (What your agent sends) ---
-# Copy-paste this JSON into your API client's request body to test.
-# You can edit this directly to test any scenario you want.
 """
 {
   "order_id": "ORDER-ID",
@@ -118,16 +99,10 @@ async def root():
 }
 """
 
-
-# ---
 @app.post(
     "/crear-orden-wansoft/", tags=["Wansoft Integration"], response_model=Dict[str, Any]
 )
 async def crear_orden_directo(agent_order: Dict = Body(...)):
-    """
-    Receives an order as a JSON dictionary, translates it, and sends it to Wansoft.
-    """
-    
     print(f"Received order: {json.dumps(agent_order, indent=2)}")
 
     try:
@@ -227,7 +202,6 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
             },
         }
 
-        # --- Send to Wansoft ---
         async with httpx.AsyncClient() as client:
             print("--- [SIMPLIFIED] Payload a enviar a Wansoft ---")
             print(json.dumps(final_payload, indent=2))
@@ -243,7 +217,6 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
             }
 
     except KeyError as e:
-        # This will catch errors if the agent sends a JSON with a missing required key
         raise HTTPException(
             status_code=400,
             detail=f"Falta una clave requerida en el JSON de la orden: {e}",
