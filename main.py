@@ -1,8 +1,9 @@
 # main.py
 import httpx
 import json
+import os
 from fastapi import FastAPI, HTTPException, Body
-from typing import Dict, Any
+from typing import Dict, Any, List
 from datetime import datetime
 import random
 
@@ -16,6 +17,38 @@ WANSOFT_STORE_ID = "6410"
 WANSOFT_PASSWORD = "7aGCA237AD"
 WANSOFT_API_URL = "https://integra.wansoft.app/IntegrationsWebApi/API/ThirdPartyWebhook"
 WANSOFT_BRANCH_CODE = "RIKOMX AGENTE"
+
+# File to store orders
+ORDERS_FILE = "orders.json"
+
+def save_order_to_file(order_data: Dict[str, Any]) -> None:
+    """Save order to JSON file with timestamp"""
+    orders = load_orders_from_file()
+    
+    # Add timestamp if not present
+    if "timestamp" not in order_data:
+        order_data["timestamp"] = datetime.now().isoformat()
+    
+    # Add unique ID if not present
+    if "id" not in order_data:
+        order_data["id"] = f"order_{len(orders) + 1}_{int(datetime.now().timestamp())}"
+    
+    orders.append(order_data)
+    
+    # Save to file
+    with open(ORDERS_FILE, 'w', encoding='utf-8') as f:
+        json.dump(orders, f, indent=2, ensure_ascii=False)
+
+def load_orders_from_file() -> List[Dict[str, Any]]:
+    """Load orders from JSON file, create if doesn't exist"""
+    if not os.path.exists(ORDERS_FILE):
+        return []
+    
+    try:
+        with open(ORDERS_FILE, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except (json.JSONDecodeError, FileNotFoundError):
+        return []
 
 ID_MAPPING = {
     "acelga_con_queso": "EIN001",
@@ -77,6 +110,27 @@ SODA_MODIFIER_MAPPING = {
 @app.get("/", tags=["Status"])
 async def root():
     return {"message": "Wansoft Integration API (Simplified) is running!"}
+
+@app.get("/orders", tags=["Orders"], response_model=List[Dict[str, Any]])
+async def get_orders():
+    """Get all orders, sorted by most recent first"""
+    orders = load_orders_from_file()
+    
+    # Sort by timestamp (most recent first)
+    orders.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
+    
+    return orders
+
+@app.get("/orders/{order_id}", tags=["Orders"], response_model=Dict[str, Any])
+async def get_order_by_id(order_id: str):
+    """Get a specific order by ID"""
+    orders = load_orders_from_file()
+    
+    for order in orders:
+        if order.get("id") == order_id or order.get("order_id") == order_id:
+            return order
+    
+    raise HTTPException(status_code=404, detail="Order not found")
 
 """
 {
@@ -209,12 +263,15 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
                 WANSOFT_API_URL, json=final_payload, timeout=30.0
             )
             response.raise_for_status()
+            save_order_to_file(final_payload)
             return {
                 "status": "Orden traducida y enviada exitosamente a Wansoft.",
                 "agent_order_id": order_id,
                 "wansoft_response_code": response.status_code,
                 "errors": errors,
             }
+            
+        
 
     except KeyError as e:
         raise HTTPException(
