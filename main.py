@@ -77,7 +77,7 @@ SODA_MODIFIER_MAPPING = {
     "soda:fanta_naranja": "MB006",
     "soda:manzana": "MB005",
     "soda:agua_natural": "MB004",
-    "soda:agua_mineral": "MB009",
+    # "soda:agua_mineral": "MB009",
 }
 
 # --- 4. API Endpoints ---
