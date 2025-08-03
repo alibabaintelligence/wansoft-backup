@@ -2,9 +2,10 @@
 import httpx
 import json
 import os
+import uuid
 from fastapi import FastAPI, HTTPException, Body
 from typing import Dict, Any, List
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 import random
 
 app = FastAPI(
@@ -21,34 +22,45 @@ WANSOFT_BRANCH_CODE = "RIKOMX AGENTE"
 # File to store orders
 ORDERS_FILE = "orders.json"
 
+
+def get_mexico_time():
+    """Get current time in Mexico timezone (UTC-6)"""
+    utc_now = datetime.now(timezone.utc)
+    mexico_offset = timedelta(hours=-6)
+    mexico_time = utc_now + mexico_offset
+    return mexico_time
+
+
 def save_order_to_file(order_data: Dict[str, Any]) -> None:
     """Save order to JSON file with timestamp"""
     orders = load_orders_from_file()
-    
+
     # Add timestamp if not present
     if "timestamp" not in order_data:
-        order_data["timestamp"] = datetime.now().isoformat()
-    
+        order_data["timestamp"] = get_mexico_time().isoformat()
+
     # Add unique ID if not present
     if "id" not in order_data:
-        order_data["id"] = f"order_{len(orders) + 1}_{int(datetime.now().timestamp())}"
-    
+        order_data["id"] = f"order_{len(orders) + 1}_{int(get_mexico_time().timestamp())}"
+
     orders.append(order_data)
-    
+
     # Save to file
     with open(ORDERS_FILE, 'w', encoding='utf-8') as f:
         json.dump(orders, f, indent=2, ensure_ascii=False)
+
 
 def load_orders_from_file() -> List[Dict[str, Any]]:
     """Load orders from JSON file, create if doesn't exist"""
     if not os.path.exists(ORDERS_FILE):
         return []
-    
+
     try:
         with open(ORDERS_FILE, 'r', encoding='utf-8') as f:
             return json.load(f)
     except (json.JSONDecodeError, FileNotFoundError):
         return []
+
 
 ID_MAPPING = {
     "acelga_con_queso": "EIN001",
@@ -107,35 +119,55 @@ SODA_MODIFIER_MAPPING = {
     # "soda:agua_mineral": "MB009",
 }
 
+
 @app.get("/", tags=["Status"])
 async def root():
     return {"message": "Wansoft Integration API (Simplified) is running!"}
+
+
+@app.get("/health", tags=["Health"])
+async def health_check():
+    """Health check endpoint for Fly.io monitoring"""
+    return {
+        "status": "healthy",
+        "timestamp": get_mexico_time().isoformat(),
+        "service": "Wansoft Integration API"
+    }
+
+
+@app.post("/", tags=["Debug"])
+async def debug_post(data: Dict = Body(...)):
+    """Debug endpoint that prints and returns the received data"""
+    print(f"Received POST data: {json.dumps(data, indent=2)}")
+    return {"received": data}
+
 
 @app.get("/orders", tags=["Orders"], response_model=List[Dict[str, Any]])
 async def get_orders():
     """Get all orders, sorted by most recent first"""
     orders = load_orders_from_file()
-    
+
     # Sort by timestamp (most recent first)
     orders.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
-    
+
     return orders
+
 
 @app.get("/orders/{order_id}", tags=["Orders"], response_model=Dict[str, Any])
 async def get_order_by_id(order_id: str):
     """Get a specific order by ID"""
     orders = load_orders_from_file()
-    
+
     for order in orders:
         if order.get("id") == order_id or order.get("order_id") == order_id:
             return order
-    
+
     raise HTTPException(status_code=404, detail="Order not found")
 
 """
+# Ejemplo para PICKUP (order_type: "2" - por defecto)
 {
   "order_id": "ORDER-ID",
-  "timestamp": "2025-01-21T12:00:00.000000",
   "customer": { "name": "Cliente de Prueba Final", "phone": "5599998888" },
   "items": [
     {
@@ -149,15 +181,45 @@ async def get_order_by_id(order_id: str):
     { "item_id": "alfajores", "quantity": 2, "modifiers": [], "price": 70.0 }
   ],
   "summary": { "subtotal": 209.0, "total": 209.0, "items_count": 3 },
-  "status": "pending", "order_type": "pickup", "notes": "Extra chimi por favor"
+  "status": "pending", 
+  "order_type": "2",  // Opcional: "0"=restaurante, "1"=takeaway, "2"=pickup, "3"=delivery, "4"=catering, "5"=delivery alternativo
+  "notes": "Extra chimi por favor"
+}
+
+# Ejemplo para DELIVERY (order_type: "3") - REQUIERE campos de dirección
+{
+  "order_id": "ORDER-ID",
+  "customer": { 
+    "name": "Cliente de Prueba Final", 
+    "phone": "5599998888",
+    "email": "cliente@email.com",  // Opcional
+    "street": "Av. Insurgentes Sur",
+    "exterior_number": "1234",     // REQUERIDO para delivery
+    "interior_number": "Apto 5",   // Opcional
+    "suburb": "Del Valle",         // REQUERIDO para delivery
+    "municipality": "Benito Juárez", // REQUERIDO para delivery
+    "zipcode": "03100"             // REQUERIDO para delivery
+  },
+  "items": [...],
+  "summary": { "subtotal": 209.0, "total": 209.0, "items_count": 3 },
+  "status": "pending", 
+  "order_type": "3",  // Delivery
+  "shipping_charge": 25.00,  // Opcional para delivery
+  "notes": "Extra chimi por favor"
 }
 """
+# order types
+# 0: comer en el restaurante
+# 2: recoger
+# 3: domicilio
+# 5: ecommerce
+
 
 @app.post(
     "/crear-orden-wansoft/", tags=["Wansoft Integration"], response_model=Dict[str, Any]
 )
 async def crear_orden_directo(agent_order: Dict = Body(...)):
-    print(f"Received order: {json.dumps(agent_order, indent=2)}")
+    # print(f"Received order: {json.dumps(agent_order, indent=2)}")
 
     try:
         # --- Translation Logic (working with dictionaries) ---
@@ -186,7 +248,8 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
                         )
 
                     if not comp_code:
-                        errors.append(f"Componente de combo no mapeado a MODIFICADOR: {component['name']}")
+                        errors.append(
+                            f"Componente de combo no mapeado a MODIFICADOR: {component['name']}")
                         continue
 
                     wansoft_complementaries.append(
@@ -212,12 +275,37 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
                 "discounts": {"total_discount": "0.00", "discount_reason": ""},
             }
             wansoft_commands.append(command)
-        
-        now = datetime.now()
-        order_id = f"RIKOMX-{agent_order['customer']['name'].split(' ')[0]}-{now.strftime('%Y/%m/%dT%H:%M:%S')}"
+        order_id = f"RIKOMX-{str(uuid.uuid4())[:10]}"
         print(f"Order ID to Wansoft: {order_id}")
 
-        # --- Assemble Final Wansoft Payload (as a dictionary) ---
+        # Get order_type from payload or use default "2" (pickup)
+        order_type = agent_order.get("order_type", "2")
+        if order_type not in ["0", "1", "2", "3", "4", "5"]:
+            order_type = "2"
+        print(f"Order type: {order_type}")
+
+        # Validate delivery orders require address fields
+        is_delivery = order_type in ["3", "5"]  # Delivery types
+        if is_delivery:
+            customer = agent_order.get("customer", {})
+            required_fields = ["street", "exterior_number",
+                               "suburb", "municipality", "zipcode"]
+            missing_fields = [
+                field for field in required_fields if not customer.get(field)]
+            if missing_fields:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Para órdenes de delivery, los siguientes campos son requeridos: {', '.join(missing_fields)}"
+                )
+
+        # Get shipping charge (string int) (optional for delivery, 0 for pickup)
+        # TODO: Add actual shipping charge to the payload
+        shipping_charge = "0.00"
+        if is_delivery:
+            shipping_charge = str(agent_order.get("shipping_charge", 0.00))
+
+        now = get_mexico_time()
+
         final_payload = {
             "Integration_StoreId": WANSOFT_STORE_ID,
             "Integration_Password": WANSOFT_PASSWORD,
@@ -226,7 +314,7 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
                 "event": "OrderNew",
                 "branch_code": WANSOFT_BRANCH_CODE,
                 "tax_rate": "0",
-                "shipping_charge": "0.00",  # Always pickup
+                "shipping_charge": shipping_charge,
                 "discount": "0.00",
                 "subtotal": f"{agent_order['summary']['subtotal']:.2f}",
                 "total": f"{agent_order['summary']['total']:.2f}",
@@ -234,7 +322,8 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
                 "delivery_date": now.strftime('%Y-%m-%dT%H:%M:%S'),
                 "table_number": "0",
                 "pos_user": "0",
-                "order_type": "0",  # Always pickup, 3 and 5 are delivery
+                # Type 0=restaurante, 1=takeaway, 2=pickup, 3=delivery, 4=catering, 5=delivery alternativo
+                "order_type": str(order_type),
                 "command": wansoft_commands,
                 "payments": {
                     "quantity": f"{agent_order['summary']['total']:.2f}",
@@ -243,15 +332,15 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
                 },
                 "customer": {
                     "name": agent_order["customer"]["name"],
-                    "email": "",
+                    "email": agent_order["customer"].get("email", ""),
                     "phone_number": agent_order["customer"]["phone"],
-                    "street": "",
-                    "interior_number": "",
-                    "exterior_number": "",
-                    "suburb": "",
-                    "sketch": "",
-                    "municipality": "",
-                    "zipcode": "",
+                    "street": agent_order["customer"].get("street", ""),
+                    "interior_number": agent_order["customer"].get("interior_number", ""),
+                    "exterior_number": agent_order["customer"].get("exterior_number", ""),
+                    "suburb": agent_order["customer"].get("suburb", ""),
+                    "sketch": agent_order["customer"].get("sketch", ""),
+                    "municipality": agent_order["customer"].get("municipality", ""),
+                    "zipcode": agent_order["customer"].get("zipcode", ""),
                 },
             },
         }
@@ -270,8 +359,6 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
                 "wansoft_response_code": response.status_code,
                 "errors": errors,
             }
-            
-        
 
     except KeyError as e:
         raise HTTPException(
