@@ -1,0 +1,2620 @@
+{
+  "webhook_data": {
+    "client_id": "",
+    "client_secret": "",
+    "store_id": "6410",
+    "menu": {
+      "categories": [
+        {
+          "category_id": "16",
+          "category_name": "PROMOCION MARTES",
+          "sorting_position": 0,
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceGroupImages/Thumbnail/2025/04/10/0b23a021-ed6c-40dc-8501-c735eb46a0e1.jpg"
+        },
+        {
+          "category_id": "8",
+          "category_name": "PROMOCIONES.",
+          "sorting_position": 1,
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceGroupImages/Thumbnail/2024/01/18/806544b6-d384-48e7-8e90-c96675839682.jpg"
+        },
+        {
+          "category_id": "2",
+          "category_name": "COMBOS",
+          "sorting_position": 2,
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceGroupImages/Thumbnail/2024/01/18/605fe548-b014-4ec1-ac5c-d90163e5b5b5.jpg"
+        },
+        {
+          "category_id": "1",
+          "category_name": "EMPANADAS INDIVIDUALES",
+          "sorting_position": 3,
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceGroupImages/Thumbnail/2024/01/18/e22a8ad5-7fc3-45bf-9a8b-34fc5a8d934d.jpg"
+        },
+        {
+          "category_id": "5",
+          "category_name": "ADICIONALES",
+          "sorting_position": 4,
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceGroupImages/Thumbnail/2024/01/18/510982de-f549-4758-9d4f-23fafd4cf673.jpg"
+        },
+        {
+          "category_id": "4",
+          "category_name": "ENSALADAS",
+          "sorting_position": 5,
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceGroupImages/Thumbnail/2024/01/18/928416e0-a101-4900-aa01-a4f0a6e77558.jpg"
+        },
+        {
+          "category_id": "6",
+          "category_name": "POSTRES",
+          "sorting_position": 6,
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceGroupImages/Thumbnail/2024/01/18/dbb176ce-0066-4d72-ab35-4e5f4cac285b.jpg"
+        },
+        {
+          "category_id": "3",
+          "category_name": "REFRESCO",
+          "sorting_position": 7,
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceGroupImages/Thumbnail/2024/01/18/da32f4e0-d2c7-4f93-8ae7-dc4c00020ea8.jpg"
+        },
+        {
+          "category_id": "7",
+          "category_name": "ADEREZOS",
+          "sorting_position": 8,
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceGroupImages/Thumbnail/2024/01/18/ce8f06ba-5b59-41b3-8f98-1b21a7a210ea.jpg"
+        }
+      ],
+      "items": [
+        {
+          "item_id": "MARTES3X2",
+          "category_id": "16",
+          "item_name": "MARTES 3X2 EMPANADAS",
+          "short_desc": "",
+          "long_desc": "Llévate 3 empanadas y paga solo 2. ¡El mejor día para disfrutar más!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2024/12/11/05e073fb-9100-4503-a7ad-4733226c0f31.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 12000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [
+            {
+              "level_modifier": {
+                "level_modifier_id": "1",
+                "level_modifier_name": "EMPANADAS",
+                "quantity_min_permitted": 3,
+                "quantity_max_permitted": 3,
+                "sorting_position": 1
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA001",
+                  "modifier_name": "ACELGA CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA003",
+                  "modifier_name": "E-CARNE CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA004",
+                  "modifier_name": "E-CARNE DULCE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA005",
+                  "modifier_name": "E-CARNE PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA007",
+                  "modifier_name": "E-CARNE TRADICIONAL",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA008",
+                  "modifier_name": "E-CHAMPIÑONES C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA009",
+                  "modifier_name": "E-CHISTORRA C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA010",
+                  "modifier_name": "E-CHORIZO ARGENTINO CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA012",
+                  "modifier_name": "E-HUMITA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA013",
+                  "modifier_name": "E-JAMON CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA015",
+                  "modifier_name": "E-PEPPERONNI CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA016",
+                  "modifier_name": "E-RAJAS CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA018",
+                  "modifier_name": "E-EMPAPIZZA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA014",
+                  "modifier_name": "E-QUESOLOVERS",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            },
+            {
+              "level_modifier": {
+                "level_modifier_id": "2",
+                "level_modifier_name": "ADEREZOS",
+                "quantity_min_permitted": 1,
+                "quantity_max_permitted": 1,
+                "sorting_position": 2
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA0050",
+                  "modifier_name": "A-BOLSA CHIMICHURRI",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0051",
+                  "modifier_name": "A-BOLSA CHIMI PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0052",
+                  "modifier_name": "A-BOLSA DE CHIPOTLE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            }
+          ],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "PROMOAPP12",
+          "category_id": "8",
+          "item_name": "12 EMPANADAS",
+          "short_desc": "",
+          "long_desc": "12 empanadas recién horneadas a tu elección, con el auténtico sabor de Todo Empanadas. ¡Perfectas para compartir!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/b5697c88-f40c-4838-9008-0c4fe799c168.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 60000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [
+            {
+              "level_modifier": {
+                "level_modifier_id": "1",
+                "level_modifier_name": "EMPANADAS",
+                "quantity_min_permitted": 12,
+                "quantity_max_permitted": 12,
+                "sorting_position": 1
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA001",
+                  "modifier_name": "ACELGA CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA003",
+                  "modifier_name": "E-CARNE CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA004",
+                  "modifier_name": "E-CARNE DULCE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA005",
+                  "modifier_name": "E-CARNE PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA007",
+                  "modifier_name": "E-CARNE TRADICIONAL",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA008",
+                  "modifier_name": "E-CHAMPIÑONES C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA009",
+                  "modifier_name": "E-CHISTORRA C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA010",
+                  "modifier_name": "E-CHORIZO ARGENTINO CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA012",
+                  "modifier_name": "E-HUMITA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA013",
+                  "modifier_name": "E-JAMON CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA015",
+                  "modifier_name": "E-PEPPERONNI CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA016",
+                  "modifier_name": "E-RAJAS CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA018",
+                  "modifier_name": "E-EMPAPIZZA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA014",
+                  "modifier_name": "E-QUESOLOVERS",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            },
+            {
+              "level_modifier": {
+                "level_modifier_id": "2",
+                "level_modifier_name": "ADEREZOS",
+                "quantity_min_permitted": 4,
+                "quantity_max_permitted": 4,
+                "sorting_position": 2
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA0050",
+                  "modifier_name": "A-BOLSA CHIMICHURRI",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0051",
+                  "modifier_name": "A-BOLSA CHIMI PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0052",
+                  "modifier_name": "A-BOLSA DE CHIPOTLE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            }
+          ],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "PROM6E",
+          "category_id": "8",
+          "item_name": "PROMOCION MEDIA DOCENA",
+          "short_desc": "",
+          "long_desc": "Media docena de empanadas recién horneadas a tu elección. ¡La porción ideal para disfrutar!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/ef346e6a-88d6-4fad-8d4c-7b3f79f1fac8.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 31000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [
+            {
+              "level_modifier": {
+                "level_modifier_id": "1",
+                "level_modifier_name": "EMPANADAS",
+                "quantity_min_permitted": 6,
+                "quantity_max_permitted": 6,
+                "sorting_position": 1
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA001",
+                  "modifier_name": "ACELGA CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA003",
+                  "modifier_name": "E-CARNE CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA004",
+                  "modifier_name": "E-CARNE DULCE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA005",
+                  "modifier_name": "E-CARNE PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA007",
+                  "modifier_name": "E-CARNE TRADICIONAL",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA008",
+                  "modifier_name": "E-CHAMPIÑONES C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA009",
+                  "modifier_name": "E-CHISTORRA C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA010",
+                  "modifier_name": "E-CHORIZO ARGENTINO CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA012",
+                  "modifier_name": "E-HUMITA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA013",
+                  "modifier_name": "E-JAMON CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA014",
+                  "modifier_name": "E-QUESOLOVERS",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA015",
+                  "modifier_name": "E-PEPPERONNI CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA016",
+                  "modifier_name": "E-RAJAS CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA018",
+                  "modifier_name": "E-EMPAPIZZA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            },
+            {
+              "level_modifier": {
+                "level_modifier_id": "2",
+                "level_modifier_name": "ADEREZOS",
+                "quantity_min_permitted": 2,
+                "quantity_max_permitted": 2,
+                "sorting_position": 2
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA0050",
+                  "modifier_name": "A-BOLSA CHIMICHURRI",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0051",
+                  "modifier_name": "A-BOLSA CHIMI PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0052",
+                  "modifier_name": "A-BOLSA DE CHIPOTLE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            }
+          ],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "PROM12KTO",
+          "category_id": "8",
+          "item_name": "12 EMPANADAS KETO",
+          "short_desc": "",
+          "long_desc": "12 empanadas keto recién horneadas con masa de harina de coco, rellenas de carne tradicional. ¡Sabor sin culpa!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/f487e196-13df-4aa6-92ac-2aaa1633f6ca.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 112800,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [
+            {
+              "level_modifier": {
+                "level_modifier_id": "1",
+                "level_modifier_name": "ADEREZOS",
+                "quantity_min_permitted": 4,
+                "quantity_max_permitted": 4,
+                "sorting_position": 1
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA0050",
+                  "modifier_name": "A-BOLSA CHIMICHURRI",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0051",
+                  "modifier_name": "A-BOLSA CHIMI PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0052",
+                  "modifier_name": "A-BOLSA DE CHIPOTLE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            }
+          ],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "COM003",
+          "category_id": "2",
+          "item_name": "COMBO GOLEADOR",
+          "short_desc": "",
+          "long_desc": "2 empanadas horneadas a tu elección, ensalada gaucha clásica y una bebida refrescante. ¡Perfecto para un balance entre sabor y frescura!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/c7a71d28-2991-4fd8-b46e-a218a21a6574.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 19900,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [
+            {
+              "level_modifier": {
+                "level_modifier_id": "1",
+                "level_modifier_name": "EMPANADAS",
+                "quantity_min_permitted": 2,
+                "quantity_max_permitted": 2,
+                "sorting_position": 1
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA005",
+                  "modifier_name": "E-CARNE PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA007",
+                  "modifier_name": "E-CARNE TRADICIONAL",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA008",
+                  "modifier_name": "E-CHAMPIÑONES C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA009",
+                  "modifier_name": "E-CHISTORRA C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA010",
+                  "modifier_name": "E-CHORIZO ARGENTINO CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA012",
+                  "modifier_name": "E-HUMITA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA013",
+                  "modifier_name": "E-JAMON CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA015",
+                  "modifier_name": "E-PEPPERONNI CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA016",
+                  "modifier_name": "E-RAJAS CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA018",
+                  "modifier_name": "E-EMPAPIZZA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA014",
+                  "modifier_name": "E-QUESOLOVERS",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA001",
+                  "modifier_name": "ACELGA CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA003",
+                  "modifier_name": "E-CARNE CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA004",
+                  "modifier_name": "E-CARNE DULCE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            },
+            {
+              "level_modifier": {
+                "level_modifier_id": "2",
+                "level_modifier_name": "REFRESCO",
+                "quantity_min_permitted": 1,
+                "quantity_max_permitted": 1,
+                "sorting_position": 2
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MB001",
+                  "modifier_name": "COCA-COLA.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB002",
+                  "modifier_name": "COCA-COLA LIGHT.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB003",
+                  "modifier_name": "COCA-COLA SIN AZUCAR.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB004",
+                  "modifier_name": "AGUA CIEL.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB005",
+                  "modifier_name": "JOYA DE MANZANA.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB006",
+                  "modifier_name": "FANTA.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB007",
+                  "modifier_name": "SPRITE.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB008",
+                  "modifier_name": "FRESCA.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            },
+            {
+              "level_modifier": {
+                "level_modifier_id": "3",
+                "level_modifier_name": "ENSALADA CHICA",
+                "quantity_min_permitted": 1,
+                "quantity_max_permitted": 1,
+                "sorting_position": 3
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA081",
+                  "modifier_name": "EN-ENSALADA CHICA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            },
+            {
+              "level_modifier": {
+                "level_modifier_id": "4",
+                "level_modifier_name": "ADEREZOS",
+                "quantity_min_permitted": 1,
+                "quantity_max_permitted": 1,
+                "sorting_position": 4
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA0050",
+                  "modifier_name": "A-BOLSA CHIMICHURRI",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0051",
+                  "modifier_name": "A-BOLSA CHIMI PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0052",
+                  "modifier_name": "A-BOLSA DE CHIPOTLE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            }
+          ],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "COM001",
+          "category_id": "2",
+          "item_name": "COMBO CON TODO",
+          "short_desc": "",
+          "long_desc": "2 empanadas horneadas a tu elección, papas gauchas chicas crujientes y una bebida refrescante. ¡Satisfacción garantizada!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/57106f5d-66ea-47c4-80aa-26bf8d9a9ab4.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 18600,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [
+            {
+              "level_modifier": {
+                "level_modifier_id": "1",
+                "level_modifier_name": "EMPANADAS",
+                "quantity_min_permitted": 2,
+                "quantity_max_permitted": 2,
+                "sorting_position": 1
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA001",
+                  "modifier_name": "ACELGA CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA003",
+                  "modifier_name": "E-CARNE CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA004",
+                  "modifier_name": "E-CARNE DULCE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA005",
+                  "modifier_name": "E-CARNE PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA007",
+                  "modifier_name": "E-CARNE TRADICIONAL",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA008",
+                  "modifier_name": "E-CHAMPIÑONES C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA009",
+                  "modifier_name": "E-CHISTORRA C/ QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA010",
+                  "modifier_name": "E-CHORIZO ARGENTINO CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA012",
+                  "modifier_name": "E-HUMITA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA013",
+                  "modifier_name": "E-JAMON CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA015",
+                  "modifier_name": "E-PEPPERONNI CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA016",
+                  "modifier_name": "E-RAJAS CON QUESO",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA018",
+                  "modifier_name": "E-EMPAPIZZA",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA014",
+                  "modifier_name": "E-QUESOLOVERS",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            },
+            {
+              "level_modifier": {
+                "level_modifier_id": "2",
+                "level_modifier_name": "REFRESCO",
+                "quantity_min_permitted": 1,
+                "quantity_max_permitted": 1,
+                "sorting_position": 2
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MB001",
+                  "modifier_name": "COCA-COLA.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB002",
+                  "modifier_name": "COCA-COLA LIGHT.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB003",
+                  "modifier_name": "COCA-COLA SIN AZUCAR.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB004",
+                  "modifier_name": "AGUA CIEL.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB005",
+                  "modifier_name": "JOYA DE MANZANA.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB006",
+                  "modifier_name": "FANTA.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB007",
+                  "modifier_name": "SPRITE.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MB008",
+                  "modifier_name": "FRESCA.",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            },
+            {
+              "level_modifier": {
+                "level_modifier_id": "3",
+                "level_modifier_name": "PAPAS GAUCHAS",
+                "quantity_min_permitted": 1,
+                "quantity_max_permitted": 1,
+                "sorting_position": 3
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA80",
+                  "modifier_name": "E-PAPAS INDIVIDUAL",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            },
+            {
+              "level_modifier": {
+                "level_modifier_id": "4",
+                "level_modifier_name": "ADEREZOS",
+                "quantity_min_permitted": 1,
+                "quantity_max_permitted": 1,
+                "sorting_position": 4
+              },
+              "modifiers": [
+                {
+                  "modifier_id": "MA0051",
+                  "modifier_name": "A-BOLSA CHIMI PICANTE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0050",
+                  "modifier_name": "A-BOLSA CHIMICHURRI",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                },
+                {
+                  "modifier_id": "MA0052",
+                  "modifier_name": "A-BOLSA DE CHIPOTLE",
+                  "sorting_position": 0,
+                  "size_price": [
+                    {
+                      "size_id": 1,
+                      "size_name": ".",
+                      "price": 0,
+                      "sorting_position": 1
+                    }
+                  ],
+                  "available": true
+                }
+              ]
+            }
+          ],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN001",
+          "category_id": "1",
+          "item_name": "ACELGA CON QUESO",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada rellena de acelgas frescas, parmesano y un toque de cebolla. ¡Ligera y deliciosa!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/215179bd-215b-4e9e-9c0b-7a3c555a2059.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN003",
+          "category_id": "1",
+          "item_name": "CARNE CON QUESO",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con carne sazonada y queso fundido, una mezcla cremosa y deliciosa.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/993d8650-be37-4505-baa4-46fd97f0a2e6.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN004",
+          "category_id": "1",
+          "item_name": "CARNE DULCE",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con carne, uvas pasas y aceitunas, una combinación perfecta entre dulce y salado.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/f5a5f0d2-6ced-4af8-9f5e-566f542d566d.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN005",
+          "category_id": "1",
+          "item_name": "CARNE PICANTE",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con carne tradicional y un toque de chile en vinagre para un sabor irresistiblemente picante.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/e032fd67-548e-4167-b73f-5f0c50884b72.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN007",
+          "category_id": "1",
+          "item_name": "CARNE TRADICIONAL",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada rellena de carne molida con cebolla, pimientos y un toque de huevo rallado. ¡El auténtico sabor de Argentina!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/0ddb373b-b827-4a6e-8e10-b314d951b500.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN008",
+          "category_id": "1",
+          "item_name": "CHAMPIÑONES C/ QUESO",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con champiñones salteados, cebolla y queso. ¡Para los amantes de los sabores intensos!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/dc4004e0-9416-4d91-a936-ab2ff3120cad.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN009",
+          "category_id": "1",
+          "item_name": "CHISTORRA C/ QUESO",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con chistorra y una mezcla de quesos para un sabor intenso e inigualable.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/16740959-11b1-44d5-a853-b8d5cc3c5d1e.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN010",
+          "category_id": "1",
+          "item_name": "CHORIZO ARGENTINO CON QUESO",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con chorizo argentino, pimiento rojo y queso. ¡Auténtico sabor de la parrilla!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/d6f4e8ee-1df2-4902-a096-13ff30509c73.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN012",
+          "category_id": "1",
+          "item_name": "HUMITA.",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada rellena de elote, queso y parmesano, con un toque de cebolla y perejil. ¡Tradicional y cremosa!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/faf34db7-366a-4f1e-948e-2878ea5084d0.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN013",
+          "category_id": "1",
+          "item_name": "JAMON CON QUESO",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con jamón ahumado y queso, con un toque de mantequilla y perejil. ¡Suave y deliciosa!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/0c3b3f69-367f-4ed5-893b-120d9e04452f.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN015",
+          "category_id": "1",
+          "item_name": "PEPPERONNI CON QUESO",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada rellena de pepperoni, salsa de tomate y queso crema. ¡Un verdadero manjar!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/05/2/7f0a84e5-faee-4922-8b2f-c4520a5cd102.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN016",
+          "category_id": "1",
+          "item_name": "RAJAS CON QUESO",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con rajas de chile poblano y queso, con la cremosidad y el toque picante perfecto.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/26b26459-1766-410a-a867-a4c5c2378f17.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "ALIMENTOS",
+          "category_id": "1",
+          "item_name": "EMPAPIZZA",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con salsa de tomate, queso y un toque de orégano, inspirada en la pizza. ¡Favorita de muchos!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/54829dd8-2291-4a3c-af1a-d89c071d3bd0.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EIN006",
+          "category_id": "1",
+          "item_name": "EMPANADA KETO",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con masa de harina de coco y rellena de carne tradicional, ideal para quienes buscan una opción baja en carbohidratos.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/11/30f64b8a-3e6f-4b43-86a2-eb8c6fec0411.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 9400,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EMPAQLVS",
+          "category_id": "1",
+          "item_name": "EMPANADA QUESOLOVERS",
+          "short_desc": "",
+          "long_desc": "Empanada recién horneada con una mezcla irresistible de quesos, perfecta para los amantes del queso. ¡Pura cremosidad en cada bocado!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/03/18/42db36e1-e883-486d-b2d6-678815a5c349.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6000,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "AD001",
+          "category_id": "5",
+          "item_name": "PAPAS GAUCHAS",
+          "short_desc": "",
+          "long_desc": "Papas doradas y crujientes, sazonadas con el toque especial de la casa. ¡El acompañamiento perfecto!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/71de6fc3-282a-4e3a-891c-49ab857ccead.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6700,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "AD006",
+          "category_id": "5",
+          "item_name": "LASAGNA ARTESANAL",
+          "short_desc": "",
+          "long_desc": "Lasagna artesanal y recién horneada a la perfección, con capas de carne sazonada con especias y queso gratinado. ¡Un clásico irresistible!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/10/5de413fd-5a9a-4323-8905-f93aafb783b3.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 16100,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "ENS001",
+          "category_id": "4",
+          "item_name": "ENSALADA GAUCHA CLÁSICA",
+          "short_desc": "",
+          "long_desc": "Lechuga fresca, tomate cherry, aguacate, aceitunas y queso Chihuahua. ¡Ligera y deliciosa!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/10/8896194e-c551-44bf-8b12-332b04ab05c4.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 8300,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "ENS002",
+          "category_id": "4",
+          "item_name": "ENSALADA GAUCHA COMPARTE",
+          "short_desc": "",
+          "long_desc": "Lechuga fresca, tomate cherry, aguacate, aceitunas y queso Chihuahua. ¡Equilibrada y sabrosa, ideal para 1-3 personas!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/10/71973b03-422d-41d7-b595-8ce2b00d7d31.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 15400,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "ENS003",
+          "category_id": "4",
+          "item_name": "ENSALADA GAUCHA FAMILIAR",
+          "short_desc": "",
+          "long_desc": "Lechuga fresca, tomate cherry, aguacate, aceitunas y queso Chihuahua. ¡Perfecta para compartir entre 1-4 personas!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/10/f87791a5-087b-45e8-9666-9d2d64c82132.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 27800,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "EMPAZ011",
+          "category_id": "6",
+          "item_name": "EMPANADA EUGENIO",
+          "short_desc": "",
+          "long_desc": "Mini empanada recién horneada rellena de Gloria y espolvoreada con azúcar. ¡Un bocado dulce y tradicional!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/dbff380c-f937-434f-b6a0-f493127c39fc.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3300,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "POS001",
+          "category_id": "6",
+          "item_name": "ALFAJOR",
+          "short_desc": "",
+          "long_desc": "Galleta suave rellena de dulce de leche, elaborada con la receta tradicional de Doña Mirta. ¡Un clásico argentino con auténtico sabor casero!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/afb2c2c9-c1b1-4c30-bab3-55afff261d0c.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3900,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "POS002",
+          "category_id": "6",
+          "item_name": "CHEESECAKE DE MEMBRILLO",
+          "short_desc": "",
+          "long_desc": "Cremoso cheesecake artesanal con dulce de membrillo, el equilibrio perfecto entre dulzura y textura.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/763e17f7-1a71-4024-a604-96635c0f66a9.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 5400,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "POS003",
+          "category_id": "6",
+          "item_name": "TIRAMISÚ",
+          "short_desc": "",
+          "long_desc": "Bizcocho artesanal con café, mascarpone suave y cacao auténtico. Hecho a mano con ingredientes de calidad para un sabor inigualable.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/2d919f34-9746-4a41-94de-92e1e82cdd5f.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 6600,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "REF001",
+          "category_id": "3",
+          "item_name": "COCA-COLA",
+          "short_desc": "",
+          "long_desc": "",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2024/01/18/3e072559-59cc-421e-ad93-0c43f1549502.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3200,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "REF002",
+          "category_id": "3",
+          "item_name": "COCA-COLA LIGHT",
+          "short_desc": "",
+          "long_desc": "",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2024/01/18/ddb7870d-1b72-4ea6-a7c6-76da5f72ea82.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3200,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "REF003",
+          "category_id": "3",
+          "item_name": "COCA-COLA SIN AZUCAR",
+          "short_desc": "",
+          "long_desc": "",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2024/01/18/8ed3c70d-c02b-4aaf-b343-ea2c93a93746.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3200,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "REF004",
+          "category_id": "3",
+          "item_name": "AGUA CIEL",
+          "short_desc": "",
+          "long_desc": "",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2024/01/18/f83dfcd5-b564-417e-9dfa-933b1b033fce.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3200,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "REF005",
+          "category_id": "3",
+          "item_name": "JOYA DE MANZANA",
+          "short_desc": "",
+          "long_desc": "",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2024/01/18/ca80617d-d952-44fb-9d63-5d12c3f3eb04.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3200,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "REF006",
+          "category_id": "3",
+          "item_name": "FANTA",
+          "short_desc": "",
+          "long_desc": "",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2024/01/18/78a078a2-25aa-4597-b990-124e812613be.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3200,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "REF007",
+          "category_id": "3",
+          "item_name": "SPRITE",
+          "short_desc": "",
+          "long_desc": "",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2024/01/18/ac37c1c6-5ff1-4d89-ba54-e9645e3cf39d.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3200,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "REF008",
+          "category_id": "3",
+          "item_name": "FRESCA",
+          "short_desc": "",
+          "long_desc": "",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2024/01/18/392a7994-23dc-4f74-a845-46b18ad9a916.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 3200,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "ADEX008",
+          "category_id": "7",
+          "item_name": "BOLSA CHIMI PICANTE",
+          "short_desc": "",
+          "long_desc": "Mezcla de hierbas y especias en 100% aceite de oliva extra virgen, con un toque de picante que resalta cada bocado.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/88d6844a-6a2f-477d-853e-4521b5aadb22.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 1400,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "ADERESOYOGURT",
+          "category_id": "7",
+          "item_name": "ADEREZO DE YOGURTH",
+          "short_desc": "",
+          "long_desc": "Aderezo de yogurt con un toque fresco y ligero. Ideal para ensaladas y como acompañamiento para empanadas.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/78e1522d-f37c-4d8a-aa7f-3918bf165f60.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 2200,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "ADEX001",
+          "category_id": "7",
+          "item_name": "BOLSA CHIMICHURRI",
+          "short_desc": "",
+          "long_desc": "Mezcla de hierbas y especias en 100% aceite de oliva extra virgen, auténtico y natural.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/8bfd2a04-74f1-4023-a697-6b3e6da76a27.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 1400,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "ADEX002",
+          "category_id": "7",
+          "item_name": "BOLSA DE CHIPOTLE",
+          "short_desc": "",
+          "long_desc": "Sabor ahumado y cremoso con el equilibrio perfecto de chipotle, ideal para acompañar cualquiera de nuestras empanadas.",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/abc3204a-f761-45bf-845b-f62ea608685d.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 1400,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        },
+        {
+          "item_id": "ADEX004",
+          "category_id": "7",
+          "item_name": "ADEREZOS DE AGUACATE 2 OZ",
+          "short_desc": "",
+          "long_desc": "Hecho con aguacate fresco y chimichurri de 100% aceite de oliva. ¡Ligero, natural y delicioso!",
+          "image_url": "https://www.wansoft.net/Wansoft.Web/Uploads/eCommerceImages/Thumbnail/2025/04/9/961e4924-607c-4de8-9a15-cdb7c6a517f6.jpg",
+          "sorting_position": 0,
+          "available": true,
+          "size_price": [
+            {
+              "size_id": 1,
+              "size_name": ".",
+              "price": 1400,
+              "sorting_position": 1
+            }
+          ],
+          "level_with_modifiers": [],
+          "saucervisibility_info": null
+        }
+      ],
+      "payment_forms": [
+        {
+          "payment_id": 1,
+          "payment_code": "Terceros",
+          "name": "Terceros"
+        },
+        {
+          "payment_id": 2,
+          "payment_code": "RIKOMX-EFECTIVO",
+          "name": "RikoMx Efectivo"
+        },
+        {
+          "payment_id": 3,
+          "payment_code": "RIKOMX-DEBITO",
+          "name": "RikoMx Debito"
+        },
+        {
+          "payment_id": 4,
+          "payment_code": "RIKOMX-CREDITO",
+          "name": "RikoMx Credito"
+        }
+      ],
+      "schedule": [
+        {
+          "day_of_week": "monday",
+          "start_time": "10:00:00",
+          "end_time": "00:00:00"
+        },
+        {
+          "day_of_week": "wednesday",
+          "start_time": "10:00:00",
+          "end_time": "23:00:00"
+        }
+      ]
+    },
+    "dateTime": "/Date(1755645620898)/"
+  },
+  "source": "root_endpoint",
+  "timestamp": "2025-08-19T17:20:24.123577+00:00",
+  "id": "webhook_2_1755624024"
+}

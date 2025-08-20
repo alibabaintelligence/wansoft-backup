@@ -1,0 +1,10 @@
+{
+  "webhook_data": {
+    "app_item_id": "EIN001",
+    "status": 2,
+    "integrationStoreId": "6410"
+  },
+  "source": "root_endpoint",
+  "timestamp": "2025-08-19T17:23:23.419026+00:00",
+  "id": "webhook_3_1755624203"
+}

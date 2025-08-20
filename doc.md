@@ -124,6 +124,20 @@ Complete POS Integration Documentation
                                           | 145   |
   |                      | empanada_keto               | Empanada Keto
                                           | 85    |
+  |                      | promocion_media_docena      | Promoción Media Docena
+   (6 empanadas)                          | 291   |
+  |                      | promocion_12x10             | 12x10 Empanadas
+   (12 empanadas)                         | 540   |
+  | Aderezos             | aderezo_yogurt              | Aderezo de Yogurth
+                                          | 20    |
+  |                      | aderezo_aguacate            | Aderezos de Aguacate 2 oz
+                                          | 10    |
+  |                      | bolsa_chimi_picante         | Bolsa Chimi Picante
+                                          | 10    |
+  |                      | bolsa_chimichurri           | Bolsa Chimichurri
+                                          | 10    |
+  |                      | bolsa_chipotle              | Bolsa de Chipotle
+                                          | 10    |
 
   4. Modifier System
 
@@ -140,7 +154,8 @@ Complete POS Integration Documentation
   | soda          | agua_natural         | Agua Natural         |
 
   Only combos (combo_con_todo, combo_goleador) can have modifiers 
-  currently.
+  currently. Promoción combos (promocion_media_docena, promocion_12x10) 
+  don't have modifiers.
 
   5. Complete Order Examples
 
@@ -201,11 +216,70 @@ Complete POS Integration Documentation
     "notes": ""
   }
 
-  Example 2: Double Combo Order
+  Example 2: Promoción Media Docena
 
   {
     "order_id": "CALL_ORDERTAKER-20250121144523",
     "timestamp": "2025-01-21T14:45:23.789012",
+    "customer": {
+      "name": "Ana López",
+      "phone": "5551122334"
+    },
+    "items": [
+      {
+        "item_id": "promocion_media_docena",
+        "quantity": 1,
+        "modifiers": [],
+        "price": 291.0,
+        "combo_components": [
+          {
+            "name": "Carne con Queso",
+            "empanada_id": "carne_con_queso",
+            "type": "empanada"
+          },
+          {
+            "name": "Carne Picante",
+            "empanada_id": "carne_picante",
+            "type": "empanada"
+          },
+          {
+            "name": "Jamón con Queso",
+            "empanada_id": "jamon_con_queso",
+            "type": "empanada"
+          },
+          {
+            "name": "Empapizza",
+            "empanada_id": "empapizza",
+            "type": "empanada"
+          },
+          {
+            "name": "Humita",
+            "empanada_id": "humita",
+            "type": "empanada"
+          },
+          {
+            "name": "Rajas con Queso",
+            "empanada_id": "rajas_con_queso",
+            "type": "empanada"
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "subtotal": 291.0,
+      "total": 291.0,
+      "items_count": 1
+    },
+    "status": "pending",
+    "order_type": "pickup",
+    "notes": ""
+  }
+
+  Example 3: Double Combo Order
+
+  {
+    "order_id": "CALL_ORDERTAKER-20250121145623",
+    "timestamp": "2025-01-21T14:56:23.789012",
     "customer": {
       "name": "Carlos Ruiz",
       "phone": "5551122334"
@@ -238,7 +312,7 @@ Complete POS Integration Documentation
       {
         "item_id": "combo_goleador",
         "quantity": 1,
-        "modifiers": ["soda:agua_mineral"],
+        "modifiers": ["soda:agua_natural"],
         "price": 173.0,
         "combo_components": [
           {
@@ -252,9 +326,9 @@ Complete POS Integration Documentation
             "type": "empanada"
           },
           {
-            "name": "Agua Mineral",
+            "name": "Agua Natural",
             "modifier_type": "soda",
-            "modifier_option": "agua_mineral",
+            "modifier_option": "agua_natural",
             "type": "modifier"
           }
         ]
@@ -281,17 +355,25 @@ Complete POS Integration Documentation
   5. Pricing: Pre-calculated totals
   6. Combo Logic:
     - Combo price used directly (not sum of components)
-    - 2 empanadas always required for combos
-    - 1 soda selection required for combos
     - combo_components shows exactly what's included
+    - NO automatic validation of empanada quantities vs required_components
+    - Promoción media docena expects 6 empanadas, promoción 12x10 expects 12
+    - Regular combos expect 2 empanadas + 1 soda selection
 
   B. Error Conditions
 
   Orders will NEVER be sent if:
   - Missing customer name or phone
-  - Combos without 2 empanadas selected
   - Invalid modifier selections
-  - Validation fails
+  - Product mapping fails
+
+  C. Important: Combo Component Validation
+
+  The system does NOT validate that combos have the correct number of 
+  empanadas specified. If a media docena (6 empanadas expected) is sent 
+  with only 4 empanadas in combo_components, the order WILL be sent to 
+  Wansoft with 4 complementaries instead of 6. This is by design to allow 
+  flexibility, but agents should ensure correct quantities are specified.
 
   7. Important Notes for POS Integration
 

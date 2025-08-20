@@ -1,0 +1,692 @@
+[
+    {
+        "Integration_StoreId": "6561",
+        "Integration_Password": "7vK40384F4",
+        "order": {
+            "order_id": "RIKOMX-620637",
+            "event": "OrderNew",
+            "branch_code": "RIKOMX AGENTE",
+            "tax_rate": "0",
+            "shipping_charge": "0.00",
+            "discount": "0.00",
+            "subtotal": "139.00",
+            "total": "139.00",
+            "order_date": "2025-08-15T13:00:58",
+            "delivery_date": "2025-08-15T13:00:58",
+            "table_number": "0",
+            "pos_user": "0",
+            "order_type": "2",
+            "command": [
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "139.00",
+                    "product_code": "COM001",
+                    "description": "Combo Con Todo",
+                    "subtotal": "139.00",
+                    "total": "139.00",
+                    "comments": "",
+                    "complementaries": [
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA012",
+                            "description": "Humita",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA004",
+                            "description": "Carne Dulce",
+                            "total": "0.00"
+                        }
+                    ],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                }
+            ],
+            "payments": {
+                "quantity": "139.00",
+                "payment_form_code": "RIKOMX-EFECTIVO",
+                "buck_change": "0.00"
+            },
+            "customer": {
+                "name": "Juan de las Torcas",
+                "email": "",
+                "phone_number": "+528115023272",
+                "street": "",
+                "interior_number": "",
+                "exterior_number": "",
+                "suburb": "",
+                "sketch": "",
+                "municipality": "",
+                "zipcode": ""
+            }
+        },
+        "timestamp": "2025-08-15T13:00:59.122073+00:00",
+        "id": "order_7_1755262859"
+    },
+    {
+        "Integration_StoreId": "6561",
+        "Integration_Password": "7vK40384F4",
+        "order": {
+            "order_id": "RIKOMX-2b60d1",
+            "event": "OrderNew",
+            "branch_code": "RIKOMX AGENTE",
+            "tax_rate": "0",
+            "shipping_charge": "0.00",
+            "discount": "0.00",
+            "subtotal": "524.00",
+            "total": "524.00",
+            "order_date": "2025-08-15T12:55:04",
+            "delivery_date": "2025-08-15T12:55:04",
+            "table_number": "0",
+            "pos_user": "0",
+            "order_type": "2",
+            "command": [
+                {
+                    "quantity": "3",
+                    "size_Id": "1",
+                    "unit_price": "54.00",
+                    "product_code": "EIN005",
+                    "description": "Carne Picante",
+                    "subtotal": "162.00",
+                    "total": "162.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "3",
+                    "size_Id": "1",
+                    "unit_price": "54.00",
+                    "product_code": "EMPAQLVS",
+                    "description": "Empanada Quesolovers",
+                    "subtotal": "162.00",
+                    "total": "162.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "60.00",
+                    "product_code": "AD001",
+                    "description": "Papas Gauchas",
+                    "subtotal": "60.00",
+                    "total": "60.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "2",
+                    "size_Id": "1",
+                    "unit_price": "30.00",
+                    "product_code": "EMPAZ011",
+                    "description": "Empanada Eugenio",
+                    "subtotal": "60.00",
+                    "total": "60.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "35.00",
+                    "product_code": "POS001",
+                    "description": "Alfajores",
+                    "subtotal": "35.00",
+                    "total": "35.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "45.00",
+                    "product_code": "POS002",
+                    "description": "Cheesecake De Membrillo",
+                    "subtotal": "45.00",
+                    "total": "45.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                }
+            ],
+            "payments": {
+                "quantity": "524.00",
+                "payment_form_code": "RIKOMX-EFECTIVO",
+                "buck_change": "0.00"
+            },
+            "customer": {
+                "name": "Pepe",
+                "email": "",
+                "phone_number": "+528115023272",
+                "street": "",
+                "interior_number": "",
+                "exterior_number": "",
+                "suburb": "",
+                "sketch": "",
+                "municipality": "",
+                "zipcode": ""
+            }
+        },
+        "timestamp": "2025-08-15T12:55:06.576064+00:00",
+        "id": "order_6_1755262506"
+    },
+    {
+        "Integration_StoreId": "6561",
+        "Integration_Password": "7vK40384F4",
+        "order": {
+            "order_id": "RIKOMX-6cba6f",
+            "event": "OrderNew",
+            "branch_code": "RIKOMX AGENTE",
+            "tax_rate": "0",
+            "shipping_charge": "0.00",
+            "discount": "0.00",
+            "subtotal": "636.00",
+            "total": "636.00",
+            "order_date": "2025-08-15T12:37:16",
+            "delivery_date": "2025-08-15T12:37:16",
+            "table_number": "0",
+            "pos_user": "0",
+            "order_type": "2",
+            "command": [
+                {
+                    "quantity": "3",
+                    "size_Id": "1",
+                    "unit_price": "54.00",
+                    "product_code": "EIN007",
+                    "description": "Carne Tradicional",
+                    "subtotal": "162.00",
+                    "total": "162.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "3",
+                    "size_Id": "1",
+                    "unit_price": "54.00",
+                    "product_code": "EIN009",
+                    "description": "Chistorra Con Queso",
+                    "subtotal": "162.00",
+                    "total": "162.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "3",
+                    "size_Id": "1",
+                    "unit_price": "54.00",
+                    "product_code": "EIN013",
+                    "description": "Jamon Con Queso",
+                    "subtotal": "162.00",
+                    "total": "162.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "60.00",
+                    "product_code": "AD001",
+                    "description": "Papas Gauchas",
+                    "subtotal": "60.00",
+                    "total": "60.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "3",
+                    "size_Id": "1",
+                    "unit_price": "30.00",
+                    "product_code": "EMPAZ011",
+                    "description": "Empanada Eugenio",
+                    "subtotal": "90.00",
+                    "total": "90.00",
+                    "comments": "",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                }
+            ],
+            "payments": {
+                "quantity": "636.00",
+                "payment_form_code": "RIKOMX-EFECTIVO",
+                "buck_change": "0.00"
+            },
+            "customer": {
+                "name": "Pepe",
+                "email": "",
+                "phone_number": "+528115023272",
+                "street": "",
+                "interior_number": "",
+                "exterior_number": "",
+                "suburb": "",
+                "sketch": "",
+                "municipality": "",
+                "zipcode": ""
+            }
+        },
+        "timestamp": "2025-08-15T12:37:18.331028+00:00",
+        "id": "order_5_1755261438"
+    },
+    {
+        "Integration_StoreId": "6561",
+        "Integration_Password": "7vK40384F4",
+        "order": {
+            "order_id": "RIKOMX-5282cc",
+            "event": "OrderNew",
+            "branch_code": "RIKOMX AGENTE",
+            "tax_rate": "0",
+            "shipping_charge": "0.00",
+            "discount": "0.00",
+            "subtotal": "173.00",
+            "total": "173.00",
+            "order_date": "2025-08-15T12:31:59",
+            "delivery_date": "2025-08-15T12:31:59",
+            "table_number": "0",
+            "pos_user": "0",
+            "order_type": "2",
+            "command": [
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "173.00",
+                    "product_code": "COM003",
+                    "description": "Combo Goleador",
+                    "subtotal": "173.00",
+                    "total": "173.00",
+                    "comments": "",
+                    "complementaries": [
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA007",
+                            "description": "Carne Tradicional",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA016",
+                            "description": "Rajas con Queso",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MB003",
+                            "description": "Coca Cola Sin Azúcar",
+                            "total": "0.00"
+                        }
+                    ],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                }
+            ],
+            "payments": {
+                "quantity": "173.00",
+                "payment_form_code": "RIKOMX-EFECTIVO",
+                "buck_change": "0.00"
+            },
+            "customer": {
+                "name": "Pepe",
+                "email": "",
+                "phone_number": "+528115023272",
+                "street": "",
+                "interior_number": "",
+                "exterior_number": "",
+                "suburb": "",
+                "sketch": "",
+                "municipality": "",
+                "zipcode": ""
+            }
+        },
+        "timestamp": "2025-08-15T12:32:00.500572+00:00",
+        "id": "order_4_1755261120"
+    },
+    {
+        "Integration_StoreId": "6561",
+        "Integration_Password": "7vK40384F4",
+        "order": {
+            "order_id": "RIKOMX-00b3f3",
+            "event": "OrderNew",
+            "branch_code": "RIKOMX AGENTE",
+            "tax_rate": "0",
+            "shipping_charge": "0.00",
+            "discount": "0.00",
+            "subtotal": "209.00",
+            "total": "209.00",
+            "order_date": "2025-08-15T12:19:44",
+            "delivery_date": "2025-08-15T12:19:44",
+            "table_number": "0",
+            "pos_user": "0",
+            "order_type": "2",
+            "command": [
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "139.00",
+                    "product_code": "COM001",
+                    "description": "Combo Con Todo",
+                    "subtotal": "139.00",
+                    "total": "139.00",
+                    "comments": "Extra chimi por favor",
+                    "complementaries": [
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA005",
+                            "description": "Carne Picante",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA018",
+                            "description": "Empapizza",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MB007",
+                            "description": "Sprite",
+                            "total": "0.00"
+                        }
+                    ],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "2",
+                    "size_Id": "1",
+                    "unit_price": "35.00",
+                    "product_code": "POS001",
+                    "description": "Alfajores",
+                    "subtotal": "70.00",
+                    "total": "70.00",
+                    "comments": "Extra chimi por favor",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                }
+            ],
+            "payments": {
+                "quantity": "209.00",
+                "payment_form_code": "RIKOMX-EFECTIVO",
+                "buck_change": "0.00"
+            },
+            "customer": {
+                "name": "Alex",
+                "email": "",
+                "phone_number": "8342870544",
+                "street": "",
+                "interior_number": "",
+                "exterior_number": "",
+                "suburb": "",
+                "sketch": "",
+                "municipality": "",
+                "zipcode": ""
+            }
+        },
+        "timestamp": "2025-08-15T12:19:45.809943+00:00",
+        "id": "order_3_1755260385"
+    },
+    {
+        "Integration_StoreId": "6561",
+        "Integration_Password": "7vK40384F4",
+        "order": {
+            "order_id": "RIKOMX-d1a9c3",
+            "event": "OrderNew",
+            "branch_code": "RIKOMX AGENTE",
+            "tax_rate": "0",
+            "shipping_charge": "0.00",
+            "discount": "0.00",
+            "subtotal": "278.00",
+            "total": "278.00",
+            "order_date": "2025-08-15T12:02:01",
+            "delivery_date": "2025-08-15T12:02:01",
+            "table_number": "0",
+            "pos_user": "0",
+            "order_type": "2",
+            "command": [
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "139.00",
+                    "product_code": "COM001",
+                    "description": "Combo Con Todo",
+                    "subtotal": "139.00",
+                    "total": "139.00",
+                    "comments": "",
+                    "complementaries": [
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA003",
+                            "description": "Carne con Queso",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA003",
+                            "description": "Carne con Queso",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MB001",
+                            "description": "Coca Cola",
+                            "total": "0.00"
+                        }
+                    ],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "139.00",
+                    "product_code": "COM001",
+                    "description": "Combo Con Todo",
+                    "subtotal": "139.00",
+                    "total": "139.00",
+                    "comments": "",
+                    "complementaries": [
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA013",
+                            "description": "Jamón con Queso",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA010",
+                            "description": "Chorizo Argentino con Queso",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MB001",
+                            "description": "Coca Cola",
+                            "total": "0.00"
+                        }
+                    ],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                }
+            ],
+            "payments": {
+                "quantity": "278.00",
+                "payment_form_code": "RIKOMX-EFECTIVO",
+                "buck_change": "0.00"
+            },
+            "customer": {
+                "name": "Alejandro",
+                "email": "",
+                "phone_number": "+528342870544",
+                "street": "",
+                "interior_number": "",
+                "exterior_number": "",
+                "suburb": "",
+                "sketch": "",
+                "municipality": "",
+                "zipcode": ""
+            }
+        },
+        "timestamp": "2025-08-15T12:02:01.628985+00:00",
+        "id": "order_2_1755259321"
+    },
+    {
+        "Integration_StoreId": "6561",
+        "Integration_Password": "7vK40384F4",
+        "order": {
+            "order_id": "RIKOMX-aeb4b0",
+            "event": "OrderNew",
+            "branch_code": "RIKOMX AGENTE",
+            "tax_rate": "0",
+            "shipping_charge": "0.00",
+            "discount": "0.00",
+            "subtotal": "209.00",
+            "total": "209.00",
+            "order_date": "2025-08-15T11:56:09",
+            "delivery_date": "2025-08-15T11:56:09",
+            "table_number": "0",
+            "pos_user": "0",
+            "order_type": "2",
+            "command": [
+                {
+                    "quantity": "1",
+                    "size_Id": "1",
+                    "unit_price": "139.00",
+                    "product_code": "COM001",
+                    "description": "Combo Con Todo",
+                    "subtotal": "139.00",
+                    "total": "139.00",
+                    "comments": "Extra chimi por favor",
+                    "complementaries": [
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA005",
+                            "description": "Carne Picante",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MA018",
+                            "description": "Empapizza",
+                            "total": "0.00"
+                        },
+                        {
+                            "quantity": "1",
+                            "unit_price": "0.00",
+                            "product_code": "MB007",
+                            "description": "Sprite",
+                            "total": "0.00"
+                        }
+                    ],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                },
+                {
+                    "quantity": "2",
+                    "size_Id": "1",
+                    "unit_price": "35.00",
+                    "product_code": "POS001",
+                    "description": "Alfajores",
+                    "subtotal": "70.00",
+                    "total": "70.00",
+                    "comments": "Extra chimi por favor",
+                    "complementaries": [],
+                    "discounts": {
+                        "total_discount": "0.00",
+                        "discount_reason": ""
+                    }
+                }
+            ],
+            "payments": {
+                "quantity": "209.00",
+                "payment_form_code": "RIKOMX-EFECTIVO",
+                "buck_change": "0.00"
+            },
+            "customer": {
+                "name": "Juan",
+                "email": "",
+                "phone_number": "8342870544",
+                "street": "",
+                "interior_number": "",
+                "exterior_number": "",
+                "suburb": "",
+                "sketch": "",
+                "municipality": "",
+                "zipcode": ""
+            }
+        },
+        "timestamp": "2025-08-15T11:56:09.743061+00:00",
+        "id": "order_1_1755258969"
+    }
+]

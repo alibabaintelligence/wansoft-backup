@@ -1,67 +1,35 @@
-# main.py
+# wansoft_orders.py
+"""
+Wansoft order processing module
+
+Handles:
+- Order creation and translation to Wansoft format
+- Order cancellation
+- Product ID mappings
+- Wansoft API communication
+"""
+
 import httpx
 import json
 import os
 import uuid
-from fastapi import FastAPI, HTTPException, Body
 from typing import Dict, Any, List
-from datetime import datetime, timezone, timedelta
-import random
+from fastapi import HTTPException
 
-app = FastAPI(
-    title="Traductor: Output Agente a Wansoft (Todo Empanadas)",
-    description="Recibe órdenes como diccionarios, las traduce y las envía.",
-    version="0.0.1",
-)
+from .file_operations import get_mexico_time, save_order_to_file
 
-WANSOFT_STORE_ID = "6410"
-WANSOFT_PASSWORD = "7aGCA237AD"
+
+# Wansoft API Configuration
+WANSOFT_STORE_ID = "6561"
+WANSOFT_PASSWORD = "7vK40384F4"
 WANSOFT_API_URL = "https://integra.wansoft.app/IntegrationsWebApi/API/ThirdPartyWebhook"
 WANSOFT_BRANCH_CODE = "RIKOMX AGENTE"
 
-# File to store orders
-ORDERS_FILE = "orders.json"
+# Dev mode - controls whether orders are actually sent to Wansoft
+DEV_MODE = os.getenv("DEV_MODE", "false").lower() == "true"
 
 
-def get_mexico_time():
-    """Get current time in Mexico timezone (UTC-6)"""
-    utc_now = datetime.now(timezone.utc)
-    mexico_offset = timedelta(hours=-6)
-    mexico_time = utc_now + mexico_offset
-    return mexico_time
-
-
-def save_order_to_file(order_data: Dict[str, Any]) -> None:
-    """Save order to JSON file with timestamp"""
-    orders = load_orders_from_file()
-
-    # Add timestamp if not present
-    if "timestamp" not in order_data:
-        order_data["timestamp"] = get_mexico_time().isoformat()
-
-    # Add unique ID if not present
-    if "id" not in order_data:
-        order_data["id"] = f"order_{len(orders) + 1}_{int(get_mexico_time().timestamp())}"
-
-    orders.append(order_data)
-
-    # Save to file
-    with open(ORDERS_FILE, 'w', encoding='utf-8') as f:
-        json.dump(orders, f, indent=2, ensure_ascii=False)
-
-
-def load_orders_from_file() -> List[Dict[str, Any]]:
-    """Load orders from JSON file, create if doesn't exist"""
-    if not os.path.exists(ORDERS_FILE):
-        return []
-
-    try:
-        with open(ORDERS_FILE, 'r', encoding='utf-8') as f:
-            return json.load(f)
-    except (json.JSONDecodeError, FileNotFoundError):
-        return []
-
-
+# Product ID mappings
 ID_MAPPING = {
     "acelga_con_queso": "EIN001",
     "carne_con_queso": "EIN003",
@@ -89,7 +57,15 @@ ID_MAPPING = {
     "empanada_eugenio": "EMPAZ011",
     "lasana": "AD006",
     "empanada_keto": "EIN006",
+    "promocion_media_docena": "PROM6E",
+    "promocion_12x10": "PMR005",
+    "aderezo_yogurt": "ADERESOYOGURT",
+    "aderezo_aguacate": "ADEX004",
+    "bolsa_chimi_picante": "ADEX008",
+    "bolsa_chimichurri": "ADEX001",
+    "bolsa_chipotle": "ADEX002",
 }
+
 PRODUCT_TO_MODIFIER_MAPPING = {
     "acelga_con_queso": "MA001",
     "carne_con_queso": "MA003",
@@ -108,6 +84,7 @@ PRODUCT_TO_MODIFIER_MAPPING = {
     "papas_gauchas": "MA80",
     "ensalada_gaucha_chica": "MA081",
 }
+
 SODA_MODIFIER_MAPPING = {
     "soda:coca_cola": "MB001",
     "soda:coca_cola_light": "MB002",
@@ -120,111 +97,18 @@ SODA_MODIFIER_MAPPING = {
 }
 
 
-@app.get("/", tags=["Status"])
-async def root():
-    return {"message": "Wansoft Integration API (Simplified) is running!"}
-
-
-@app.get("/health", tags=["Health"])
-async def health_check():
-    """Health check endpoint for Fly.io monitoring"""
-    return {
-        "status": "healthy",
-        "timestamp": get_mexico_time().isoformat(),
-        "service": "Wansoft Integration API"
-    }
-
-
-@app.post("/", tags=["Debug"])
-async def debug_post(data: Dict = Body(...)):
-    """Debug endpoint that prints and returns the received data"""
-    print(f"Received POST data: {json.dumps(data, indent=2)}")
-    return {"received": data}
-
-
-@app.get("/orders", tags=["Orders"], response_model=List[Dict[str, Any]])
-async def get_orders():
-    """Get all orders, sorted by most recent first"""
-    orders = load_orders_from_file()
-
-    # Sort by timestamp (most recent first)
-    orders.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
-
-    return orders
-
-
-@app.get("/orders/{order_id}", tags=["Orders"], response_model=Dict[str, Any])
-async def get_order_by_id(order_id: str):
-    """Get a specific order by ID"""
-    orders = load_orders_from_file()
-
-    for order in orders:
-        if order.get("id") == order_id or order.get("order_id") == order_id:
-            return order
-
-    raise HTTPException(status_code=404, detail="Order not found")
-
-"""
-# Ejemplo para PICKUP (order_type: "2" - por defecto)
-{
-  "order_id": "ORDER-ID",
-  "customer": { "name": "Cliente de Prueba Final", "phone": "5599998888" },
-  "items": [
-    {
-      "item_id": "combo_con_todo", "quantity": 1, "modifiers": ["soda:sprite"], "price": 139.0,
-      "combo_components": [
-        { "name": "Carne Picante", "empanada_id": "carne_picante", "type": "empanada" },
-        { "name": "Empapizza", "empanada_id": "empapizza", "type": "empanada" },
-        { "name": "Sprite", "modifier_type": "soda", "modifier_option": "sprite", "type": "modifier" }
-      ]
-    },
-    { "item_id": "alfajores", "quantity": 2, "modifiers": [], "price": 70.0 }
-  ],
-  "summary": { "subtotal": 209.0, "total": 209.0, "items_count": 3 },
-  "status": "pending", 
-  "order_type": "2",  // Opcional: "0"=restaurante, "1"=takeaway, "2"=pickup, "3"=delivery, "4"=catering, "5"=delivery alternativo
-  "notes": "Extra chimi por favor"
-}
-
-# Ejemplo para DELIVERY (order_type: "3") - REQUIERE campos de dirección
-{
-  "order_id": "ORDER-ID",
-  "customer": { 
-    "name": "Cliente de Prueba Final", 
-    "phone": "5599998888",
-    "email": "cliente@email.com",  // Opcional
-    "street": "Av. Insurgentes Sur",
-    "exterior_number": "1234",     // REQUERIDO para delivery
-    "interior_number": "Apto 5",   // Opcional
-    "suburb": "Del Valle",         // REQUERIDO para delivery
-    "municipality": "Benito Juárez", // REQUERIDO para delivery
-    "zipcode": "03100"             // REQUERIDO para delivery
-  },
-  "items": [...],
-  "summary": { "subtotal": 209.0, "total": 209.0, "items_count": 3 },
-  "status": "pending", 
-  "order_type": "3",  // Delivery
-  "shipping_charge": 25.00,  // Opcional para delivery
-  "notes": "Extra chimi por favor"
-}
-"""
-# order types
-# 0: comer en el restaurante
-# 2: recoger
-# 3: domicilio
-# 5: ecommerce
-
-
-@app.post(
-    "/crear-orden-wansoft/", tags=["Wansoft Integration"], response_model=Dict[str, Any]
-)
-async def crear_orden_directo(agent_order: Dict = Body(...)):
-    # print(f"Received order: {json.dumps(agent_order, indent=2)}")
-
+async def crear_orden_wansoft(agent_order: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Create and send order to Wansoft
+    
+    Translates agent order format to Wansoft format and sends to their API
+    Respects DEV_MODE setting for testing
+    """
     try:
         # --- Translation Logic (working with dictionaries) ---
         wansoft_commands = []
         errors = []
+        
         for item in agent_order["items"]:
             wansoft_product_code = ID_MAPPING.get(item["item_id"])
             if not wansoft_product_code:
@@ -233,7 +117,7 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
 
             wansoft_complementaries = []
 
-            is_combo = item["item_id"] in ["combo_con_todo", "combo_goleador"]
+            is_combo = item["item_id"] in ["combo_con_todo", "combo_goleador", "promocion_media_docena", "promocion_12x10"]
 
             if is_combo and item.get("combo_components"):
                 for component in item["combo_components"]:
@@ -275,7 +159,8 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
                 "discounts": {"total_discount": "0.00", "discount_reason": ""},
             }
             wansoft_commands.append(command)
-        order_id = f"RIKOMX-{str(uuid.uuid4())[:10]}"
+            
+        order_id = f"RIKOMX-{str(uuid.uuid4())[:6]}"
         print(f"Order ID to Wansoft: {order_id}")
 
         # Get order_type from payload or use default "2" (pickup)
@@ -299,7 +184,6 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
                 )
 
         # Get shipping charge (string int) (optional for delivery, 0 for pickup)
-        # TODO: Add actual shipping charge to the payload
         shipping_charge = "0.00"
         if is_delivery:
             shipping_charge = str(agent_order.get("shipping_charge", 0.00))
@@ -345,20 +229,34 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
             },
         }
 
-        async with httpx.AsyncClient() as client:
-            print("--- [SIMPLIFIED] Payload a enviar a Wansoft ---")
-            print(json.dumps(final_payload, indent=2))
-            response = await client.post(
-                WANSOFT_API_URL, json=final_payload, timeout=30.0
-            )
-            response.raise_for_status()
-            save_order_to_file(final_payload)
+        print("--- [SIMPLIFIED] Payload a enviar a Wansoft ---")
+        print(json.dumps(final_payload, indent=2))
+        
+        # Always save the order for debugging/tracking
+        save_order_to_file(final_payload)
+        
+        if DEV_MODE:
+            print("--- DEV MODE: Orden NO enviada a Wansoft ---")
             return {
-                "status": "Orden traducida y enviada exitosamente a Wansoft.",
+                "status": "DEV MODE: Orden traducida pero NO enviada a Wansoft (modo desarrollo).",
                 "agent_order_id": order_id,
-                "wansoft_response_code": response.status_code,
+                "dev_mode": True,
+                "wansoft_response_code": "DEV_MODE_SIMULATED",
                 "errors": errors,
             }
+        else:
+            async with httpx.AsyncClient() as client:
+                response = await client.post(
+                    WANSOFT_API_URL, json=final_payload, timeout=30.0
+                )
+                response.raise_for_status()
+                return {
+                    "status": "Orden traducida y enviada exitosamente a Wansoft.",
+                    "agent_order_id": order_id,
+                    "dev_mode": False,
+                    "wansoft_response_code": response.status_code,
+                    "errors": errors,
+                }
 
     except KeyError as e:
         raise HTTPException(
@@ -373,4 +271,55 @@ async def crear_orden_directo(agent_order: Dict = Body(...)):
     except httpx.RequestError as e:
         raise HTTPException(
             status_code=503, detail=f"Error de conexión con Wansoft: {str(e)}"
+        )
+
+
+async def cancelar_orden_wansoft(order_id: str) -> Dict[str, Any]:
+    """
+    Cancel order in Wansoft
+    
+    Sends cancellation request to Wansoft API
+    """
+    try:
+        cancel_payload = {
+            "Integration_StoreId": WANSOFT_STORE_ID,
+            "Integration_Password": WANSOFT_PASSWORD,
+            "order": {
+                "order_id": order_id,
+                "event": "OrderCancel"
+            }
+        }
+
+        print("--- [CANCEL] Payload a enviar a Wansoft ---")
+        print(json.dumps(cancel_payload, indent=2))
+        
+        if DEV_MODE:
+            print("--- DEV MODE: Cancelación NO enviada a Wansoft ---")
+            return {
+                "status": "DEV MODE: Cancelación NO enviada a Wansoft (modo desarrollo).",
+                "order_id": order_id,
+                "dev_mode": True,
+                "wansoft_response_code": "DEV_MODE_SIMULATED",
+            }
+        else:
+            async with httpx.AsyncClient() as client:
+                response = await client.post(
+                    WANSOFT_API_URL, json=cancel_payload, timeout=30.0
+                )
+                response.raise_for_status()
+                return {
+                    "status": "Orden cancelada exitosamente en Wansoft.",
+                    "order_id": order_id,
+                    "dev_mode": False,
+                    "wansoft_response_code": response.status_code,
+                }
+
+    except httpx.HTTPStatusError as e:
+        raise HTTPException(
+            status_code=e.response.status_code,
+            detail=f"Error de Wansoft al cancelar: {e.response.status_code}. Respuesta: {e.response.text}",
+        )
+    except httpx.RequestError as e:
+        raise HTTPException(
+            status_code=503, detail=f"Error de conexión con Wansoft al cancelar: {str(e)}"
         )
