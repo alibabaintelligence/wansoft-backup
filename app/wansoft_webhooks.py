@@ -14,6 +14,35 @@ import json
 from typing import Dict, Any
 
 from .file_operations import get_mexico_time, save_webhook_to_file
+from .aws_client import update_order_status_in_aws, update_wansoft_menu_in_aws, update_menu_item_status_in_aws
+from .business_config import get_all_business_ids, get_business_credentials
+
+
+def extract_business_id_from_store_id(store_id: str) -> str:
+    """
+    Extract business_id from Wansoft store_id by looking up in business configuration
+    
+    Args:
+        store_id: Wansoft store ID from webhook
+        
+    Returns:
+        business_id: Matching business ID, or "unknown" if not found
+    """
+    print(f"🔍 Mapping store_id '{store_id}' to business_id...")
+    
+    for business_id in get_all_business_ids():
+        try:
+            credentials = get_business_credentials(business_id)
+            if credentials["store_id"] == store_id:
+                print(f"✅ Found mapping: store_id '{store_id}' → business_id '{business_id}' ({credentials.get('name', 'Unknown')})")
+                return business_id
+        except Exception as e:
+            print(f"⚠️ Error checking business_id '{business_id}': {str(e)}")
+            continue
+    
+    print(f"❌ WARNING: Could not find business_id for store_id: '{store_id}'")
+    print(f"📋 Available businesses: {get_all_business_ids()}")
+    return "unknown"
 
 
 def process_webhook(data: Dict[str, Any], source: str, endpoint: str) -> Dict[str, Any]:
@@ -49,7 +78,7 @@ def process_webhook(data: Dict[str, Any], source: str, endpoint: str) -> Dict[st
         }
 
 
-def process_order_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
+async def process_order_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
     """
     Process order status update webhooks from Wansoft
     
@@ -59,7 +88,7 @@ def process_order_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         "client_secret": "YOUR_CLIENT_SECRET_FROM_WANSOFT_PORTAL",
         "store_id": "YOUR_STORE_ID",
         "orden": "THE_ORDER_ID_BEING_UPDATED", 
-        "estatus": "Accept" or "Deny",
+        "estatus": "Accept"/"Deny"/"Ready"/"Sent"/"Delivered",
         "reason": "" // Contains reason for rejection if estatus is "Deny"
     }
     """
@@ -77,22 +106,27 @@ def process_order_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         print(f"📦 Reason: {reason}")
         print(f"📦 Store ID: {store_id}")
         
+        # Extract business_id from store_id for AWS update
+        business_id = extract_business_id_from_store_id(store_id)
+        
         # Process the order status
         processed_data = {
             "order_id": order_id,
             "status": status.lower() if status != "UNKNOWN" else "unknown",
             "reason": reason,
             "processed_at": get_mexico_time().isoformat(),
-            "wansoft_store_id": store_id
+            "wansoft_store_id": store_id,
+            "business_id": business_id
         }
         
-        # TODO: Send processed_data to your external service here
-        # Example: await send_to_your_service("order_status", processed_data)
+        # Update order status in AWS backend
+        aws_result = await update_order_status_in_aws(order_id, status.lower() if status != "UNKNOWN" else "unknown", business_id)
         
-        # Save with enhanced processing info
+        # Save with enhanced processing info including AWS result
         save_webhook_to_file({
             "webhook_data": data,
             "processed_data": processed_data,
+            "aws_result": aws_result,
             "source": "order_status_update",
             "endpoint": "/order_update",
             "processing_status": "success"
@@ -101,6 +135,7 @@ def process_order_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "received": data,
             "processed": processed_data,
+            "aws_result": aws_result,
             "status": "Order status webhook processed successfully",
             "timestamp": get_mexico_time().isoformat()
         }
@@ -114,7 +149,7 @@ def process_order_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         }
 
 
-def process_menu_item_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
+async def process_menu_item_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
     """
     Process menu item status webhooks from Wansoft (sent to root endpoint)
     
@@ -140,6 +175,9 @@ def process_menu_item_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         print(f"🍽️ Status: {status} ({status_text})")
         print(f"🍽️ Store ID: {store_id}")
         
+        # Extract business_id from store_id for AWS update
+        business_id = extract_business_id_from_store_id(store_id)
+        
         # Process the menu item status
         processed_data = {
             "item_id": item_id,
@@ -147,16 +185,18 @@ def process_menu_item_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
             "status_text": status_text,
             "is_available": status == 1,
             "processed_at": get_mexico_time().isoformat(),
-            "wansoft_store_id": store_id
+            "wansoft_store_id": store_id,
+            "business_id": business_id
         }
         
-        # TODO: Send processed_data to your external service here
-        # Example: await send_to_your_service("menu_item_status", processed_data)
+        # Update menu item status in AWS backend
+        aws_result = await update_menu_item_status_in_aws(business_id, item_id, status, status == 1)
         
-        # Save with enhanced processing info
+        # Save with enhanced processing info including AWS result
         save_webhook_to_file({
             "webhook_data": data,
             "processed_data": processed_data,
+            "aws_result": aws_result,
             "source": "menu_item_status",
             "endpoint": "/",
             "processing_status": "success"
@@ -165,6 +205,7 @@ def process_menu_item_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "received": data,
             "processed": processed_data,
+            "aws_result": aws_result,
             "status": "Menu item status webhook processed successfully",
             "timestamp": get_mexico_time().isoformat()
         }
@@ -178,7 +219,7 @@ def process_menu_item_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         }
 
 
-def process_menu_update_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
+async def process_menu_update_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
     """
     Process full menu update webhooks from Wansoft
     
@@ -221,9 +262,13 @@ def process_menu_update_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         print(f"📋 Categories count: {len(categories)}")
         print(f"📋 Items count: {len(items)}")
         
+        # Extract business_id from store_id for AWS update
+        business_id = extract_business_id_from_store_id(store_id)
+        
         # Process the menu update
         processed_data = {
             "store_id": store_id,
+            "business_id": business_id,
             "categories_count": len(categories),
             "items_count": len(items),
             "processed_at": get_mexico_time().isoformat(),
@@ -233,13 +278,14 @@ def process_menu_update_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
             "sample_items": [{"id": item.get("item_id"), "name": item.get("item_name"), "category": item.get("category_id")} for item in items[:5]]  # First 5 for summary
         }
         
-        # TODO: Send full menu data to your external service here
-        # Example: await send_to_your_service("menu_update", data)  # Send full menu
+        # Update Wansoft menu in AWS backend
+        aws_result = await update_wansoft_menu_in_aws(business_id, menu)
         
-        # Save with enhanced processing info
+        # Save with enhanced processing info including AWS result
         save_webhook_to_file({
             "webhook_data": data,
             "processed_data": processed_data,
+            "aws_result": aws_result,
             "source": "menu_updates",
             "endpoint": "/menu_updates",
             "processing_status": "success"
@@ -248,6 +294,7 @@ def process_menu_update_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "received": data,
             "processed": processed_data,
+            "aws_result": aws_result,
             "status": "Menu update webhook processed successfully",
             "timestamp": get_mexico_time().isoformat()
         }

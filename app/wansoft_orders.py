@@ -16,95 +16,38 @@ import uuid
 from typing import Dict, Any, List
 from fastapi import HTTPException
 
+from .mappers import ID_MAPPING, PRODUCT_TO_MODIFIER_MAPPING, SODA_MODIFIER_MAPPING
 from .file_operations import get_mexico_time, save_order_to_file
+from .aws_client import send_order_to_aws, cancel_order_in_aws, extract_customer_phone_from_order
+from .business_config import get_business_credentials, validate_business_id
 
-
-# Wansoft API Configuration
-WANSOFT_STORE_ID = "6561"
-WANSOFT_PASSWORD = "7vK40384F4"
-WANSOFT_API_URL = "https://integra.wansoft.app/IntegrationsWebApi/API/ThirdPartyWebhook"
-WANSOFT_BRANCH_CODE = "RIKOMX AGENTE"
 
 # Dev mode - controls whether orders are actually sent to Wansoft
 DEV_MODE = os.getenv("DEV_MODE", "false").lower() == "true"
 
 
-# Product ID mappings
-ID_MAPPING = {
-    "acelga_con_queso": "EIN001",
-    "carne_con_queso": "EIN003",
-    "carne_dulce": "EIN004",
-    "carne_picante": "EIN005",
-    "carne_tradicional": "EIN007",
-    "champiñones_con_queso": "EIN008",
-    "chistorra_con_queso": "EIN009",
-    "chorizo_argentino_con_queso": "EIN010",
-    "empanada_quesolovers": "EMPAQLVS",
-    "empapizza": "ALIMENTOS",
-    "humita": "EIN012",
-    "jamon_con_queso": "EIN013",
-    "pepperonni_con_queso": "EIN015",
-    "rajas_con_queso": "EIN016",
-    "combo_con_todo": "COM001",
-    "combo_goleador": "COM003",
-    "papas_gauchas": "AD001",
-    "ensalada_gaucha_chica": "ENS001",
-    "ensalada_gaucha_mediana": "ENS002",
-    "ensalada_gaucha_grande": "ENS003",
-    "alfajores": "POS001",
-    "cheesecake_de_membrillo": "POS002",
-    "tiramisu": "POS003",
-    "empanada_eugenio": "EMPAZ011",
-    "lasana": "AD006",
-    "empanada_keto": "EIN006",
-    "promocion_media_docena": "PROM6E",
-    "promocion_12x10": "PMR005",
-    "aderezo_yogurt": "ADERESOYOGURT",
-    "aderezo_aguacate": "ADEX004",
-    "bolsa_chimi_picante": "ADEX008",
-    "bolsa_chimichurri": "ADEX001",
-    "bolsa_chipotle": "ADEX002",
-}
-
-PRODUCT_TO_MODIFIER_MAPPING = {
-    "acelga_con_queso": "MA001",
-    "carne_con_queso": "MA003",
-    "carne_dulce": "MA004",
-    "carne_picante": "MA005",
-    "carne_tradicional": "MA007",
-    "champiñones_con_queso": "MA008",
-    "chistorra_con_queso": "MA009",
-    "chorizo_argentino_con_queso": "MA010",
-    "empapizza": "MA018",
-    "humita": "MA012",
-    "jamon_con_queso": "MA013",
-    "pepperonni_con_queso": "MA015",
-    "empanada_quesolovers": "MA014",
-    "rajas_con_queso": "MA016",
-    "papas_gauchas": "MA80",
-    "ensalada_gaucha_chica": "MA081",
-}
-
-SODA_MODIFIER_MAPPING = {
-    "soda:coca_cola": "MB001",
-    "soda:coca_cola_light": "MB002",
-    "soda:coca_cola_sin_azucar": "MB003",
-    "soda:sprite": "MB007",
-    "soda:fanta_naranja": "MB006",
-    "soda:manzana": "MB005",
-    "soda:agua_natural": "MB004",
-    # "soda:agua_mineral": "MB009",
-}
-
-
-async def crear_orden_wansoft(agent_order: Dict[str, Any]) -> Dict[str, Any]:
+async def crear_orden_wansoft(business_id: str, agent_order: Dict[str, Any]) -> Dict[str, Any]:
     """
     Create and send order to Wansoft
+    
+    Args:
+        business_id: Business identifier to get correct Wansoft credentials
+        agent_order: Order data in agent format
     
     Translates agent order format to Wansoft format and sends to their API
     Respects DEV_MODE setting for testing
     """
     try:
+        # Get business-specific Wansoft credentials
+        credentials = get_business_credentials(business_id)
+        wansoft_store_id = credentials["store_id"]
+        wansoft_password = credentials["password"]
+        wansoft_api_url = credentials["api_url"]
+        wansoft_branch_code = credentials["branch_code"]
+        
+        print(f"📋 Processing order for business: {business_id}")
+        print(f"📋 Using Wansoft Store ID: {wansoft_store_id}")
+        
         # --- Translation Logic (working with dictionaries) ---
         wansoft_commands = []
         errors = []
@@ -191,12 +134,12 @@ async def crear_orden_wansoft(agent_order: Dict[str, Any]) -> Dict[str, Any]:
         now = get_mexico_time()
 
         final_payload = {
-            "Integration_StoreId": WANSOFT_STORE_ID,
-            "Integration_Password": WANSOFT_PASSWORD,
+            "Integration_StoreId": wansoft_store_id,
+            "Integration_Password": wansoft_password,
             "order": {
                 "order_id": order_id,
                 "event": "OrderNew",
-                "branch_code": WANSOFT_BRANCH_CODE,
+                "branch_code": wansoft_branch_code,
                 "tax_rate": "0",
                 "shipping_charge": shipping_charge,
                 "discount": "0.00",
@@ -237,24 +180,35 @@ async def crear_orden_wansoft(agent_order: Dict[str, Any]) -> Dict[str, Any]:
         
         if DEV_MODE:
             print("--- DEV MODE: Orden NO enviada a Wansoft ---")
+            # Still send to AWS in dev mode to test AWS integration
+            customer_phone = extract_customer_phone_from_order(agent_order)
+            aws_result = await send_order_to_aws(order_id, final_payload, customer_phone, business_id)
+            
             return {
                 "status": "DEV MODE: Orden traducida pero NO enviada a Wansoft (modo desarrollo).",
                 "agent_order_id": order_id,
                 "dev_mode": True,
                 "wansoft_response_code": "DEV_MODE_SIMULATED",
+                "aws_result": aws_result,
                 "errors": errors,
             }
         else:
             async with httpx.AsyncClient() as client:
                 response = await client.post(
-                    WANSOFT_API_URL, json=final_payload, timeout=30.0
+                    wansoft_api_url, json=final_payload, timeout=30.0
                 )
                 response.raise_for_status()
+                
+                # Send to AWS after successful Wansoft order creation
+                customer_phone = extract_customer_phone_from_order(agent_order)
+                aws_result = await send_order_to_aws(order_id, final_payload, customer_phone, business_id)
+                
                 return {
                     "status": "Orden traducida y enviada exitosamente a Wansoft.",
                     "agent_order_id": order_id,
                     "dev_mode": False,
                     "wansoft_response_code": response.status_code,
+                    "aws_result": aws_result,
                     "errors": errors,
                 }
 
@@ -274,16 +228,29 @@ async def crear_orden_wansoft(agent_order: Dict[str, Any]) -> Dict[str, Any]:
         )
 
 
-async def cancelar_orden_wansoft(order_id: str) -> Dict[str, Any]:
+async def cancelar_orden_wansoft(business_id: str, order_id: str) -> Dict[str, Any]:
     """
     Cancel order in Wansoft
+    
+    Args:
+        business_id: Business identifier to get correct Wansoft credentials
+        order_id: ID of the order to cancel
     
     Sends cancellation request to Wansoft API
     """
     try:
+        # Get business-specific Wansoft credentials
+        credentials = get_business_credentials(business_id)
+        wansoft_store_id = credentials["store_id"]
+        wansoft_password = credentials["password"]
+        wansoft_api_url = credentials["api_url"]
+        
+        print(f"📋 Cancelling order for business: {business_id}")
+        print(f"📋 Using Wansoft Store ID: {wansoft_store_id}")
+        
         cancel_payload = {
-            "Integration_StoreId": WANSOFT_STORE_ID,
-            "Integration_Password": WANSOFT_PASSWORD,
+            "Integration_StoreId": wansoft_store_id,
+            "Integration_Password": wansoft_password,
             "order": {
                 "order_id": order_id,
                 "event": "OrderCancel"
@@ -295,23 +262,34 @@ async def cancelar_orden_wansoft(order_id: str) -> Dict[str, Any]:
         
         if DEV_MODE:
             print("--- DEV MODE: Cancelación NO enviada a Wansoft ---")
+            # Still cancel in AWS in dev mode to test AWS integration
+            aws_result = await cancel_order_in_aws(order_id, business_id)
+            
             return {
                 "status": "DEV MODE: Cancelación NO enviada a Wansoft (modo desarrollo).",
                 "order_id": order_id,
+                "business_id": business_id,
                 "dev_mode": True,
                 "wansoft_response_code": "DEV_MODE_SIMULATED",
+                "aws_result": aws_result,
             }
         else:
             async with httpx.AsyncClient() as client:
                 response = await client.post(
-                    WANSOFT_API_URL, json=cancel_payload, timeout=30.0
+                    wansoft_api_url, json=cancel_payload, timeout=30.0
                 )
                 response.raise_for_status()
+                
+                # Cancel in AWS after successful Wansoft cancellation
+                aws_result = await cancel_order_in_aws(order_id, business_id)
+                
                 return {
                     "status": "Orden cancelada exitosamente en Wansoft.",
                     "order_id": order_id,
+                    "business_id": business_id,
                     "dev_mode": False,
                     "wansoft_response_code": response.status_code,
+                    "aws_result": aws_result,
                 }
 
     except httpx.HTTPStatusError as e:

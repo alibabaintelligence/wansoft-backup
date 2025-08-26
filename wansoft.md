@@ -142,7 +142,7 @@ IGNORE_WHEN_COPYING_END
   "client_secret": "YOUR_CLIENT_SECRET_FROM_WANSOFT_PORTAL",
   "store_id": "YOUR_STORE_ID",
   "orden": "THE_ORDER_ID_BEING_UPDATED",
-  "estatus": "Accept", // or "Deny"
+  "estatus": "Accept", // "Accept"/"Deny"/"Ready"/"Sent"/"Delivered"
   "reason": "" // Contains the reason for rejection if estatus is "Deny"
 }
 2.2 Apagado/Encendido de Platillos
