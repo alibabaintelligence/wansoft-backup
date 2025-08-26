@@ -35,7 +35,8 @@ from typing import Dict, Any, List
 
 # Import our modules
 from .file_operations import load_orders_from_file, load_webhooks_from_file, get_mexico_time
-from .wansoft_orders import crear_orden_wansoft, cancelar_orden_wansoft, DEV_MODE, WANSOFT_API_URL, WANSOFT_BRANCH_CODE
+from .wansoft_orders import crear_orden_wansoft, cancelar_orden_wansoft, DEV_MODE
+from .business_config import get_all_business_ids, get_business_info
 from .wansoft_webhooks import (
     process_webhook, 
     process_order_status_webhook, 
@@ -77,8 +78,7 @@ async def get_status():
         "timestamp": get_mexico_time().isoformat(),
         "dev_mode": DEV_MODE,
         "dev_mode_description": "Orders are NOT sent to Wansoft when dev_mode is True" if DEV_MODE else "Orders are sent to Wansoft when dev_mode is False",
-        "wansoft_url": WANSOFT_API_URL if not DEV_MODE else "N/A (Dev Mode)",
-        "branch_code": WANSOFT_BRANCH_CODE,
+        "configured_businesses": get_all_business_ids(),
         "stored_orders": orders_count,
         "stored_webhooks": webhooks_count,
         "endpoints": {
@@ -110,7 +110,7 @@ async def receive_webhook_root(data: Dict = Body(...)):
     """
     # Try to detect if this is a menu item status webhook
     if "app_item_id" in data and "status" in data and "integrationStoreId" in data:
-        return process_menu_item_status_webhook(data)
+        return await process_menu_item_status_webhook(data)
     else:
         # Generic processing for other types
         return process_webhook(data, "general_webhook", "/")
@@ -126,7 +126,7 @@ async def receive_menu_updates(webhook_data: Dict = Body(...)):
     - Expected: {"client_id": "...", "client_secret": "...", "store_id": "6561", "menu": {...}}
     - Contains full menu with categories, items, payment_forms, schedule
     """
-    return process_menu_update_webhook(webhook_data)
+    return await process_menu_update_webhook(webhook_data)
 
 
 @app.post("/order_update", tags=["Webhooks"], response_model=Dict[str, Any])
@@ -136,10 +136,10 @@ async def receive_order_updates(webhook_data: Dict = Body(...)):
     
     Current structure (Aug 2025):
     - Sent when orders are accepted or rejected by Wansoft
-    - Expected: {"client_id": "...", "store_id": "6561", "orden": "ORDER_ID", "estatus": "Accept"|"Deny", "reason": "..."}
+    - Expected: {"client_id": "...", "store_id": "6561", "orden": "ORDER_ID", "estatus": "Accept"/"Deny"/"Ready"/"Sent"/"Delivered", "reason": "..."}
     - Critical for order management and customer notifications
     """
-    return process_order_status_webhook(webhook_data)
+    return await process_order_status_webhook(webhook_data)
 
 
 @app.post("/store_update", tags=["Webhooks"], response_model=Dict[str, Any])
@@ -181,16 +181,31 @@ async def get_order_by_id(order_id: str):
 
 
 @app.post("/crear-orden-wansoft/", tags=["Wansoft Integration"], response_model=Dict[str, Any])
-async def crear_orden_directo(agent_order: Dict = Body(...)):
+async def crear_orden_directo(request_data: Dict = Body(...)):
     """
     Create order in Wansoft
     
     Translates agent order format to Wansoft format and sends to their API.
     Respects DEV_MODE environment variable for testing.
     
-    Expected agent order format documented in wansoft_orders.py
+    Expected format:
+    {
+        "business_id": "todoempanadas_main",
+        "agent_order": {
+            // agent order structure
+        }
+    }
     """
-    return await crear_orden_wansoft(agent_order)
+    if "business_id" not in request_data:
+        raise HTTPException(status_code=400, detail="business_id is required")
+    
+    if "agent_order" not in request_data:
+        raise HTTPException(status_code=400, detail="agent_order is required")
+    
+    business_id = request_data["business_id"]
+    agent_order = request_data["agent_order"]
+    
+    return await crear_orden_wansoft(business_id, agent_order)
 
 
 @app.post("/cancelar-orden-wansoft/", tags=["Wansoft Integration"], response_model=Dict[str, Any])
@@ -198,12 +213,36 @@ async def cancelar_orden_directo(order_data: Dict = Body(...)):
     """
     Cancel order in Wansoft
     
-    Expected format: {"order_id": "RIKOMX-abc123"}
+    Expected format: 
+    {
+        "business_id": "todoempanadas_main",
+        "order_id": "RIKOMX-abc123"
+    }
     """
+    if "business_id" not in order_data:
+        raise HTTPException(status_code=400, detail="business_id is required")
+    
     if "order_id" not in order_data:
         raise HTTPException(status_code=400, detail="order_id is required")
     
-    return await cancelar_orden_wansoft(order_data["order_id"])
+    business_id = order_data["business_id"]
+    order_id = order_data["order_id"]
+    
+    return await cancelar_orden_wansoft(business_id, order_id)
+
+
+# === BUSINESS MANAGEMENT ENDPOINTS ===
+
+@app.get("/businesses", tags=["Business"], response_model=List[str])
+async def get_businesses():
+    """Get list of all configured business IDs"""
+    return get_all_business_ids()
+
+
+@app.get("/businesses/{business_id}", tags=["Business"], response_model=Dict[str, Any])
+async def get_business_details(business_id: str):
+    """Get business configuration details (excluding sensitive credentials)"""
+    return get_business_info(business_id)
 
 
 # === WEBHOOK MANAGEMENT ENDPOINTS ===
