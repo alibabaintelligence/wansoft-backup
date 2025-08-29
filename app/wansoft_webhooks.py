@@ -16,6 +16,7 @@ from typing import Dict, Any
 from .file_operations import get_mexico_time, save_webhook_to_file
 from .aws_client import update_order_status_in_aws, update_wansoft_menu_in_aws, update_menu_item_status_in_aws
 from .business_config import get_all_business_ids, get_business_credentials
+from .whatsapp_backend import send_order_status_update_whatsapp
 
 
 def extract_business_id_from_store_id(store_id: str) -> str:
@@ -122,11 +123,22 @@ async def process_order_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         # Update order status in AWS backend
         aws_result = await update_order_status_in_aws(order_id, status.lower() if status != "UNKNOWN" else "unknown", business_id)
         
-        # Save with enhanced processing info including AWS result
+        # Send WhatsApp notification for status update
+        # Note: We need customer phone for WhatsApp, but it's not available in webhook
+        # This would need to be retrieved from the order or AWS backend
+        # For now, we'll skip WhatsApp if phone is not available
+        whatsapp_result = {
+            "status": "WhatsApp notification skipped - customer phone not available for status update",
+            "order_id": order_id,
+            "note": "Customer phone needed for WhatsApp notification"
+        }
+        
+        # Save with enhanced processing info including AWS result and WhatsApp result
         save_webhook_to_file({
             "webhook_data": data,
             "processed_data": processed_data,
             "aws_result": aws_result,
+            "whatsapp_result": whatsapp_result,
             "source": "order_status_update",
             "endpoint": "/order_update",
             "processing_status": "success"
@@ -136,6 +148,7 @@ async def process_order_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
             "received": data,
             "processed": processed_data,
             "aws_result": aws_result,
+            "whatsapp_result": whatsapp_result,
             "status": "Order status webhook processed successfully",
             "timestamp": get_mexico_time().isoformat()
         }

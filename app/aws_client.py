@@ -13,7 +13,7 @@ from typing import Dict, Any, Optional
 from fastapi import HTTPException
 
 # AWS Backend Configuration
-AWS_BASE_URL = os.getenv("AWS_BASE_URL", "https://your-aws-backend.com")  # Replace with actual URL
+AWS_BASE_URL = os.getenv("AWS_BASE_URL", "http://admin-view-2080478908.us-east-1.elb.amazonaws.com/api/v1")
 AWS_TIMEOUT = 30.0
 
 # Dev mode - controls whether calls are actually sent to AWS
@@ -24,22 +24,26 @@ async def send_order_to_aws(order_id: str, order: Dict[str, Any], customer_phone
     """
     Send order to AWS backend after successful Wansoft order creation
     
-    POST /send-order
-    - order_id: str
-    - order: json
-    - customer_phone: str  
-    - business_id: str
+    POST /orders
+    - business_id: string
+    - customer_phone: int (only numbers, no "+")
+    - external_id: string (Wansoft external ID)
+    - content: json (order content)
     """
     try:
+        # Clean phone number - remove any non-digit characters
+        clean_phone = ''.join(filter(str.isdigit, customer_phone))
+        
         payload = {
-            "order_id": order_id,
-            "order": order,
-            "customer_phone": customer_phone,
-            "business_id": business_id
+            "business_id": business_id,
+            "customer_phone": int(clean_phone),
+            "external_id": order_id,
+            "content": order
         }
         
         print(f"🔄 Sending order to AWS: {order_id}")
         print(f"🔄 Business ID: {business_id}")
+        print(f"🔄 Customer Phone: {clean_phone}")
         print(f"🔄 AWS Payload: {json.dumps(payload, indent=2)}")
         
         if DEV_MODE:
@@ -54,7 +58,7 @@ async def send_order_to_aws(order_id: str, order: Dict[str, Any], customer_phone
         
         async with httpx.AsyncClient() as client:
             response = await client.post(
-                f"{AWS_BASE_URL}/send-order",
+                f"{AWS_BASE_URL}/orders",
                 json=payload,
                 timeout=AWS_TIMEOUT
             )
@@ -71,7 +75,7 @@ async def send_order_to_aws(order_id: str, order: Dict[str, Any], customer_phone
             
     except httpx.HTTPStatusError as e:
         error_msg = f"AWS HTTP Error {e.response.status_code}: {e.response.text}"
-        print(f"❌ AWS send-order error: {error_msg}")
+        print(f"❌ AWS orders error: {error_msg}")
         return {
             "status": "Failed to send order to AWS",
             "error": error_msg,
@@ -81,7 +85,7 @@ async def send_order_to_aws(order_id: str, order: Dict[str, Any], customer_phone
         }
     except httpx.RequestError as e:
         error_msg = f"AWS Connection Error: {str(e)}"
-        print(f"❌ AWS send-order connection error: {error_msg}")
+        print(f"❌ AWS orders connection error: {error_msg}")
         return {
             "status": "Failed to connect to AWS",
             "error": error_msg,
@@ -94,14 +98,17 @@ async def cancel_order_in_aws(order_id: str, business_id: str) -> Dict[str, Any]
     """
     Cancel order in AWS backend after successful Wansoft cancellation
     
-    POST /cancel-order
-    - order_id: str
-    - business_id: str (added for multi-business support)
+    PUT /orders/<external_id>
+    - external_id: string (Wansoft external ID)
+    BODY:
+        {
+            "status": string,
+            "content": json (optional)
+        }
     """
     try:
         payload = {
-            "order_id": order_id,
-            "business_id": business_id
+            "status": "cancelled"
         }
         
         print(f"🔄 Cancelling order in AWS: {order_id}")
@@ -119,8 +126,8 @@ async def cancel_order_in_aws(order_id: str, business_id: str) -> Dict[str, Any]
             }
         
         async with httpx.AsyncClient() as client:
-            response = await client.post(
-                f"{AWS_BASE_URL}/cancel-order",
+            response = await client.put(
+                f"{AWS_BASE_URL}/orders/{order_id}",
                 json=payload,
                 timeout=AWS_TIMEOUT
             )
@@ -137,7 +144,7 @@ async def cancel_order_in_aws(order_id: str, business_id: str) -> Dict[str, Any]
             
     except httpx.HTTPStatusError as e:
         error_msg = f"AWS HTTP Error {e.response.status_code}: {e.response.text}"
-        print(f"❌ AWS cancel-order error: {error_msg}")
+        print(f"❌ AWS orders cancel error: {error_msg}")
         return {
             "status": "Failed to cancel order in AWS",
             "error": error_msg,
@@ -147,7 +154,7 @@ async def cancel_order_in_aws(order_id: str, business_id: str) -> Dict[str, Any]
         }
     except httpx.RequestError as e:
         error_msg = f"AWS Connection Error: {str(e)}"
-        print(f"❌ AWS cancel-order connection error: {error_msg}")
+        print(f"❌ AWS orders cancel connection error: {error_msg}")
         return {
             "status": "Failed to connect to AWS",
             "error": error_msg,
@@ -160,20 +167,28 @@ async def update_order_status_in_aws(order_id: str, status: str, business_id: st
     """
     Update order status in AWS backend when receiving Wansoft order status webhooks
     
-    POST /update-order-status
-    - order_id: str
-    - status: str
-    - business_id: str (added for multi-business support)
+    PUT /orders/<external_id>
+    - external_id: string (Wansoft external ID)
+    BODY:
+        {
+            "status": string,
+            "content": json (optional)
+        }
+    
+    Note: Status values from Wansoft come with first letter capitalized:
+    "deny", "accept", "ready", "sent", "delivered"
     """
     try:
+        # Convert Wansoft status to lowercase for consistency
+        normalized_status = status.lower()
+        
         payload = {
-            "order_id": order_id,
-            "status": status,
-            "business_id": business_id
+            "status": normalized_status
         }
         
-        print(f"🔄 Updating order status in AWS: {order_id} -> {status}")
+        print(f"🔄 Updating order status in AWS: {order_id} -> {normalized_status}")
         print(f"🔄 Business ID: {business_id}")
+        print(f"🔄 Original Wansoft Status: {status}")
         print(f"🔄 AWS Status Update Payload: {json.dumps(payload, indent=2)}")
         
         if DEV_MODE:
@@ -181,15 +196,15 @@ async def update_order_status_in_aws(order_id: str, status: str, business_id: st
             return {
                 "status": "DEV MODE: Order status update NOT sent to AWS (development mode)",
                 "order_id": order_id,
-                "new_status": status,
+                "new_status": normalized_status,
                 "business_id": business_id,
                 "dev_mode": True,
                 "aws_response_code": "DEV_MODE_SIMULATED"
             }
         
         async with httpx.AsyncClient() as client:
-            response = await client.post(
-                f"{AWS_BASE_URL}/update-order-status",
+            response = await client.put(
+                f"{AWS_BASE_URL}/orders/{order_id}",
                 json=payload,
                 timeout=AWS_TIMEOUT
             )
@@ -198,7 +213,7 @@ async def update_order_status_in_aws(order_id: str, status: str, business_id: st
             return {
                 "status": "Order status updated in AWS successfully",
                 "order_id": order_id,
-                "new_status": status,
+                "new_status": normalized_status,
                 "business_id": business_id,
                 "dev_mode": False,
                 "aws_response_code": response.status_code,
@@ -207,7 +222,7 @@ async def update_order_status_in_aws(order_id: str, status: str, business_id: st
             
     except httpx.HTTPStatusError as e:
         error_msg = f"AWS HTTP Error {e.response.status_code}: {e.response.text}"
-        print(f"❌ AWS update-order-status error: {error_msg}")
+        print(f"❌ AWS orders status update error: {error_msg}")
         return {
             "status": "Failed to update order status in AWS",
             "error": error_msg,
@@ -218,7 +233,7 @@ async def update_order_status_in_aws(order_id: str, status: str, business_id: st
         }
     except httpx.RequestError as e:
         error_msg = f"AWS Connection Error: {str(e)}"
-        print(f"❌ AWS update-order-status connection error: {error_msg}")
+        print(f"❌ AWS orders status update connection error: {error_msg}")
         return {
             "status": "Failed to connect to AWS",
             "error": error_msg,

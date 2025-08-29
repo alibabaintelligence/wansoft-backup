@@ -216,7 +216,7 @@ async def cancelar_orden_directo(order_data: Dict = Body(...)):
     Expected format: 
     {
         "business_id": "7a993b817eab405c9233eeb86047a077",
-        "order_id": "RIKOMX-abc123"
+        "order_id": "RIKO-abcd12345"
     }
     """
     if "business_id" not in order_data:

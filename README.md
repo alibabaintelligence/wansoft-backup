@@ -357,6 +357,12 @@ BUSINESS_CREDENTIALS = {
 - **Response Inclusion**: All endpoints return AWS operation results alongside Wansoft results
 - **Comprehensive Logging**: Full traceability of all mapping and API calls
 
+### AWS API Endpoints
+- **Base URL**: `http://admin-view-2080478908.us-east-1.elb.amazonaws.com/api/v1`
+- **Create Order**: `POST /orders` - Sends order data with business_id, customer_phone, external_id, and content
+- **Update Order**: `PUT /orders/<external_id>` - Updates order status and optional content
+- **Status Values**: Supports "deny", "accept", "ready", "sent", "delivered" (normalized to lowercase)
+
 ## Agent Order Format
 
 When sending orders to `/crear-orden-wansoft/`, use this structure:
