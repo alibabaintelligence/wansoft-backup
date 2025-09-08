@@ -1,33 +1,13 @@
 # main.py
 """
-Wansoft Integration API for Todo Empanadas - Main Orchestrator
+Wansoft Integration API
 
-CURRENT STRUCTURE (August 2025):
-
-OUTBOUND: Sending orders to Wansoft
-- POST /crear-orden-wansoft/ -> Translates agent orders and sends to Wansoft API
-- POST /cancelar-orden-wansoft/ -> Cancels orders in Wansoft
-- Respects DEV_MODE environment variable (true = don't send to Wansoft)
-
-INBOUND: Receiving webhooks from Wansoft
-- POST / -> Menu item status updates {"app_item_id", "status", "integrationStoreId"}
-- POST /order_update -> Order status updates {"orden", "estatus", "reason"}
-- POST /menu_updates -> Full menu updates {"menu": {"categories", "items"}}
-- POST /store_update -> Store status updates (structure undocumented, requested by Wansoft team)
-
-PROCESSING:
-- All webhooks are logged, saved to webhooks.json
-- Specific processors extract relevant data for further use
-- TODO comments indicate where to add external service calls
-
-FILES:
-- orders.json -> Stores all outbound orders sent to Wansoft
-- webhooks.json -> Stores all inbound webhooks from Wansoft
-
-MODULES:
-- file_operations.py -> Save/load operations for JSON files
-- wansoft_orders.py -> Order creation and cancellation logic
-- wansoft_webhooks.py -> Webhook processing logic
+This FastAPI application provides endpoints for:
+- Creating orders in Wansoft
+- Cancelling orders in Wansoft  
+- Receiving webhooks from Wansoft
+- Managing business configurations
+- Development mode controls for testing
 """
 
 from fastapi import FastAPI, HTTPException, Body
@@ -35,7 +15,7 @@ from typing import Dict, Any, List
 
 # Import our modules
 from .file_operations import load_orders_from_file, load_webhooks_from_file, get_mexico_time
-from .wansoft_orders import crear_orden_wansoft, cancelar_orden_wansoft, DEV_MODE
+from .wansoft_orders import crear_orden_wansoft, cancelar_orden_wansoft
 from .business_config import get_all_business_ids, get_business_info
 from .wansoft_webhooks import (
     process_webhook, 
@@ -48,7 +28,7 @@ from .wansoft_webhooks import (
 app = FastAPI(
     title="Traductor: Output Agente a Wansoft (Todo Empanadas)",
     description="Recibe órdenes como diccionarios, las traduce y las envía.",
-    version="0.0.1",
+    version="1.0.5",
 )
 
 
@@ -57,27 +37,140 @@ async def root():
     return {"message": "Wansoft Integration API (Simplified) is running!"}
 
 
-@app.get("/health", tags=["Health"])
+@app.get("/dev-status", tags=["System"], response_model=Dict[str, Any])
+async def get_dev_status():
+    """
+    Get development mode status and system health
+    
+    Returns:
+        Dict with current dev mode settings and system status
+    """
+    import os
+    
+    # Get all dev mode settings
+    dev_modes = {
+        "DEV_MODE_WANSOFT": os.getenv("DEV_MODE_WANSOFT", "false").lower() == "true",
+        "DEV_MODE_AWS": os.getenv("DEV_MODE_AWS", "false").lower() == "true", 
+        "DEV_MODE_WHATSAPP": os.getenv("DEV_MODE_WHATSAPP", "false").lower() == "true"
+    }
+    
+    # Get other important environment variables
+    env_vars = {
+        "AWS_BASE_URL": os.getenv("AWS_BASE_URL", "Not set"),
+        "WHATSAPP_BASE_URL": os.getenv("WHATSAPP_BASE_URL", "Not set")
+    }
+    
+    # Determine overall system behavior
+    system_behavior = {
+        "wansoft_integration": "Simulated" if dev_modes["DEV_MODE_WANSOFT"] else "Live",
+        "aws_integration": "Simulated" if dev_modes["DEV_MODE_AWS"] else "Live",
+        "whatsapp_notifications": "Simulated" if dev_modes["DEV_MODE_WHATSAPP"] else "Live"
+    }
+    
+    return {
+        "timestamp": get_mexico_time().isoformat(),
+        "dev_modes": dev_modes,
+        "environment_variables": env_vars,
+        "system_behavior": system_behavior,
+        "note": "Individual dev modes can be controlled separately for better testing flexibility"
+    }
+
+
+@app.get("/version", tags=["System"], response_model=Dict[str, Any])
+async def get_version():
+    """
+    Get detailed version information and code status
+    
+    Returns:
+        Dict with version details, last modified dates, and code status
+    """
+    import os
+    from datetime import datetime
+    import time
+    
+    # Get file modification times for key files
+    def get_file_info(filepath: str) -> dict:
+        try:
+            stat = os.stat(filepath)
+            return {
+                "exists": True,
+                "last_modified": datetime.fromtimestamp(stat.st_mtime).isoformat(),
+                "size_bytes": stat.st_size
+            }
+        except FileNotFoundError:
+            return {
+                "exists": False,
+                "last_modified": None,
+                "size_bytes": None
+            }
+    
+    # Check key application files
+    key_files = {
+        "main.py": get_file_info("app/main.py"),
+        "phone_utils.py": get_file_info("app/phone_utils.py"),
+        "wansoft_orders.py": get_file_info("app/wansoft_orders.py"),
+        "whatsapp_backend.py": get_file_info("app/whatsapp_backend.py"),
+        "aws_client.py": get_file_info("app/aws_client.py"),
+        "wansoft_webhooks.py": get_file_info("app/wansoft_webhooks.py")
+    }
+    
+    # Get environment info
+    env_info = {
+        "python_version": os.sys.version,
+        "platform": os.sys.platform,
+        "deployment_env": os.getenv("FLY_ENV", "development")
+    }
+    
+    return {
+        "api_version": "1.0.0",
+        "deployment_timestamp": get_mexico_time().isoformat(),
+        "key_files": key_files,
+        "environment": env_info,
+        "note": "This endpoint shows the current version and modification times of key application files"
+    }
+
+
+@app.get("/health", tags=["System"], response_model=Dict[str, Any])
 async def health_check():
-    """Health check endpoint for Fly.io monitoring"""
+    """
+    Health check endpoint for Fly.io monitoring
+    
+    Returns:
+        Dict with service status and configuration info
+    """
+    import os
+    
     return {
         "status": "healthy",
+        "service": "Wansoft Integration API",
         "timestamp": get_mexico_time().isoformat(),
-        "service": "Wansoft Integration API"
+        "dev_modes": {
+            "DEV_MODE_WANSOFT": os.getenv("DEV_MODE_WANSOFT", "false").lower() == "true",
+            "DEV_MODE_AWS": os.getenv("DEV_MODE_AWS", "false").lower() == "true",
+            "DEV_MODE_WHATSAPP": os.getenv("DEV_MODE_WHATSAPP", "false").lower() == "true"
+        },
+        "configured_businesses": get_all_business_ids(),
+        "stored_orders": len(load_orders_from_file()),
+        "stored_webhooks": len(load_webhooks_from_file()),
+        "uptime": "running"
     }
 
 
 @app.get("/status", tags=["Status"])
 async def get_status():
     """Get current service status including dev mode"""
+    import os
     orders_count = len(load_orders_from_file())
     webhooks_count = len(load_webhooks_from_file())
     
     return {
         "service": "Wansoft Integration API",
         "timestamp": get_mexico_time().isoformat(),
-        "dev_mode": DEV_MODE,
-        "dev_mode_description": "Orders are NOT sent to Wansoft when dev_mode is True" if DEV_MODE else "Orders are sent to Wansoft when dev_mode is False",
+        "dev_modes": {
+            "DEV_MODE_WANSOFT": os.getenv("DEV_MODE_WANSOFT", "false").lower() == "true",
+            "DEV_MODE_AWS": os.getenv("DEV_MODE_AWS", "false").lower() == "true",
+            "DEV_MODE_WHATSAPP": os.getenv("DEV_MODE_WHATSAPP", "false").lower() == "true"
+        },
         "configured_businesses": get_all_business_ids(),
         "stored_orders": orders_count,
         "stored_webhooks": webhooks_count,
@@ -185,12 +278,10 @@ async def crear_orden_directo(request_data: Dict = Body(...)):
     """
     Create order in Wansoft
     
-    Translates agent order format to Wansoft format and sends to their API.
-    Respects DEV_MODE environment variable for testing.
-    
     Expected format:
     {
         "business_id": "7a993b817eab405c9233eeb86047a077",
+        "send_whatsapp": true,  // Optional, defaults to true
         "agent_order": {
             // agent order structure
         }
@@ -204,8 +295,9 @@ async def crear_orden_directo(request_data: Dict = Body(...)):
     
     business_id = request_data["business_id"]
     agent_order = request_data["agent_order"]
+    send_whatsapp = request_data.get("send_whatsapp", True)  # Default to true if not specified
     
-    return await crear_orden_wansoft(business_id, agent_order)
+    return await crear_orden_wansoft(business_id, agent_order, send_whatsapp)
 
 
 @app.post("/cancelar-orden-wansoft/", tags=["Wansoft Integration"], response_model=Dict[str, Any])
@@ -216,7 +308,9 @@ async def cancelar_orden_directo(order_data: Dict = Body(...)):
     Expected format: 
     {
         "business_id": "7a993b817eab405c9233eeb86047a077",
-        "order_id": "RIKO-abcd12345"
+        "order_id": "RIKO-abcd12345",
+        "customer_phone": "5212345678901",  // Required, without + prefix
+        "send_whatsapp": true  // Optional, defaults to true
     }
     """
     if "business_id" not in order_data:
@@ -225,10 +319,15 @@ async def cancelar_orden_directo(order_data: Dict = Body(...)):
     if "order_id" not in order_data:
         raise HTTPException(status_code=400, detail="order_id is required")
     
+    if "customer_phone" not in order_data:
+        raise HTTPException(status_code=400, detail="customer_phone is required")
+    
     business_id = order_data["business_id"]
     order_id = order_data["order_id"]
+    customer_phone = order_data["customer_phone"]
+    send_whatsapp = order_data.get("send_whatsapp", True)  # Default to true if not specified
     
-    return await cancelar_orden_wansoft(business_id, order_id)
+    return await cancelar_orden_wansoft(business_id, order_id, customer_phone, send_whatsapp)
 
 
 # === BUSINESS MANAGEMENT ENDPOINTS ===

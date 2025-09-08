@@ -1,39 +1,34 @@
-Of course. Here is a simple README.md file tailored to your integration. It includes the endpoints, the structures for creating/canceling orders, and the structures for the webhooks your server will receive at your specified URLs.
+# 🍽️ Wansoft API Integration Guide
 
-Wansoft API Integration Guide
+> **Complete integration documentation for Wansoft POS system**  
+> This document outlines the key API interactions for the Wansoft integration. It covers sending orders and cancellations to Wansoft, and receiving status updates from Wansoft via webhooks.
 
-This document outlines the key API interactions for the Wansoft integration. It covers sending orders and cancellations to Wansoft, and receiving status updates from Wansoft via webhooks.
+---
 
-1. Sending Data to Wansoft
+## 📤 1. Sending Data to Wansoft
 
-All requests to create or cancel orders are sent to the same Wansoft endpoint. The action is determined by the event field in the JSON payload.
+All requests to create or cancel orders are sent to the same Wansoft endpoint. The action is determined by the `event` field in the JSON payload.
 
-Endpoint URL: https://integra.wansoft.app/IntegrationsWebApi/API/ThirdPartyWebhook
+### 🔗 Endpoint Information
+- **URL:** `https://integra.wansoft.app/IntegrationsWebApi/API/ThirdPartyWebhook`
+- **Method:** `POST`
+- **Authentication:** Provided via `Integration_StoreId` and `Integration_Password` in the request body
 
-HTTP Method: POST
+---
 
-Authentication: Provided via Integration_StoreId and Integration_Password in the request body.
+### 📋 1.1 Order Creation
 
-1.1 Order Creation
+To send a new order, set `order.event` to `"OrderNew"`.
 
-To send a new order, set order.event to "OrderNew".
+#### 📊 Response Patterns
+- **✅ 200 OK:** The request was received successfully and is queued for processing. This is not a confirmation that the order was accepted.
+- **❌ 500 Internal Server Error:** The request failed due to invalid credentials or a malformed JSON.
 
-Response Pattern:
+> **⚠️ Important:** The final status (Accept or Deny) will be sent asynchronously to your order status webhook.
 
-200 OK: The request was received successfully and is queued for processing. This is not a confirmation that the order was accepted.
+#### 📝 JSON Structure (POST Body)
 
-500 Internal Server Error: The request failed due to invalid credentials or a malformed JSON.
-
-The final status (Accept or Deny) will be sent asynchronously to your order status webhook.
-
-JSON Structure (POST Body):
-
-code
-JSON
-download
-content_copy
-expand_less
-
+```json
 {
   "Integration_StoreId": "YOUR_STORE_ID",
   "Integration_Password": "YOUR_PASSWORD",
@@ -89,25 +84,18 @@ expand_less
     }
   }
 }
-1.2 Order Cancellation
+```
+### ❌ 1.2 Order Cancellation
 
-To cancel an existing order, set order.event to "OrderCancel".
+To cancel an existing order, set `order.event` to `"OrderCancel"`.
 
-Response Pattern:
+#### 📊 Response Patterns
+- **✅ 200 OK:** The cancellation request was received successfully. This does not confirm the cancellation was successful, only that the request was valid.
+- **❌ 500 Internal Server Error:** The request failed due to invalid credentials or a malformed JSON.
 
-200 OK: The cancellation request was received successfully. This does not confirm the cancellation was successful, only that the request was valid.
+#### 📝 JSON Structure (POST Body)
 
-500 Internal Server Error: The request failed due to invalid credentials or a malformed JSON.
-
-JSON Structure (POST Body):
-
-code
-JSON
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
+```json
 {
   "Integration_StoreId": "YOUR_STORE_ID",
   "Integration_Password": "YOUR_PASSWORD",
@@ -116,27 +104,26 @@ IGNORE_WHEN_COPYING_END
     "event": "OrderCancel"
   }
 }
-2. Receiving Data from Wansoft (Webhooks)
+```
+---
+
+## 📥 2. Receiving Data from Wansoft (Webhooks)
 
 Wansoft will send POST requests to your configured endpoints when certain events occur.
 
-2.1 Estatus de Órdenes
+---
+
+### 📊 2.1 Estatus de Órdenes
 
 Wansoft will notify you when an order is accepted or rejected.
 
-Your Endpoint: https://todoempanadas-wansoft.fly.dev/order_update
+#### 🔗 Endpoint Information
+- **Your Endpoint:** `https://todoempanadas-wansoft.fly.dev/order_update`
+- **Trigger:** An order's status changes to Accepted or Rejected
 
-Trigger: An order's status changes to Accepted or Rejected.
+#### 📝 Webhook JSON Structure
 
-Webhook JSON Structure:
-
-code
-JSON
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
+```json
 {
   "client_id": "YOUR_CLIENT_ID_FROM_WANSOFT_PORTAL",
   "client_secret": "YOUR_CLIENT_SECRET_FROM_WANSOFT_PORTAL",
@@ -145,51 +132,49 @@ IGNORE_WHEN_COPYING_END
   "estatus": "Accept", // "Accept"/"Deny"/"Ready"/"Sent"/"Delivered"
   "reason": "" // Contains the reason for rejection if estatus is "Deny"
 }
-2.2 Apagado/Encendido de Platillos
+```
+
+#### 📋 Status Values
+- **`"Accept"`** - Order accepted
+- **`"Deny"`** - Order rejected
+- **`"Ready"`** - Order ready for pickup/delivery
+- **`"Sent"`** - Order sent out
+- **`"Delivered"`** - Order delivered
+### 🔄 2.2 Apagado/Encendido de Platillos
 
 Wansoft will notify you when a menu item's availability changes.
 
-Your Endpoint: https://todoempanadas-wansoft.fly.dev
+#### 🔗 Endpoint Information
+- **Your Endpoint:** `https://todoempanadas-wansoft.fly.dev`
+- **Trigger:** A user enables or disables a specific item in the Wansoft portal
 
-Trigger: A user enables or disables a specific item in the Wansoft portal.
+#### 📝 Webhook JSON Structure
 
-Webhook JSON Structure:
-
-code
-JSON
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
+```json
 {
   "app_item_id": "PRODUCT_SKU_OR_ID",
   "status": 2,
   "integrationStoreId": "YOUR_STORE_ID"
 }
+```
 
-status: 1 means the item is activated (encendido).
+#### 📋 Status Values
+- **`1`** - Item is activated (encendido) ✅
+- **`2`** - Item is deactivated (apagado) ❌
 
-status: 2 means the item is deactivated (apagado).
-
-2.3 Actualización de Menú
+### 📋 2.3 Actualización de Menú
 
 Wansoft will send the entire menu structure when it is updated.
 
-Your Endpoint: https://todoempanadas-wansoft.fly.dev/menu_updates
+#### 🔗 Endpoint Information
+- **Your Endpoint:** `https://todoempanadas-wansoft.fly.dev/menu_updates`
+- **Trigger:** 5 minutes after a change is made to the menu in the Wansoft portal
 
-Trigger: 5 minutes after a change is made to the menu in the Wansoft portal.
+#### 📝 Webhook JSON Structure
 
-Webhook JSON Structure:
-This is a large object containing the entire menu. The top-level structure is as follows:
+> **⚠️ Note:** This is a large object containing the entire menu. The top-level structure is as follows:
 
-code
-JSON
-download
-content_copy
-expand_less
-IGNORE_WHEN_COPYING_START
-IGNORE_WHEN_COPYING_END
+```json
 {
   "client_id": "YOUR_CLIENT_ID",
   "client_secret": "YOUR_CLIENT_SECRET",
@@ -214,8 +199,31 @@ IGNORE_WHEN_COPYING_END
   }
   // The full structure also includes payment_forms and schedule at the top level.
 }
-2.4 Apagado/Encendido de Tienda
+```
 
-Your Endpoint: https://todoempanadas-wansoft.fly.dev/store_update
+#### 📊 Menu Structure Components
+- **`categories`** - Array of menu categories with IDs, names, and sorting
+- **`items`** - Array of menu items with detailed information
+- **`payment_forms`** - Available payment methods
+- **`schedule`** - Store operating hours and availability
+### 🏪 2.4 Apagado/Encendido de Tienda
 
-Note: The provided documentation does not describe a webhook for store-level status changes (turning the entire store on/off). It only details the webhook for individual items (platillos). Please confirm this functionality with your Wansoft contact, as your endpoint may not receive any data for this event based on the current documentation.
+#### 🔗 Endpoint Information
+- **Your Endpoint:** `https://todoempanadas-wansoft.fly.dev/store_update`
+
+> **⚠️ Important Note:** The provided documentation does not describe a webhook for store-level status changes (turning the entire store on/off). It only details the webhook for individual items (platillos). Please confirm this functionality with your Wansoft contact, as your endpoint may not receive any data for this event based on the current documentation.
+
+---
+
+## 🎯 Summary
+
+This integration guide covers all the essential webhook endpoints and data structures for the Wansoft POS system:
+
+1. **📤 Sending Orders** - Create and cancel orders via API
+2. **📥 Receiving Updates** - Get real-time notifications for:
+   - Order status changes
+   - Menu item availability
+   - Complete menu updates
+   - Store status (if available)
+
+All webhook examples and JSON structures have been preserved exactly as provided in the original documentation.

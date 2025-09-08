@@ -1,5 +1,0 @@
-cosas que quitar del agente porque no vienen en Wansoft:
-
-- agua mineral
-- empanada atún con queso
-- empanada gobernador

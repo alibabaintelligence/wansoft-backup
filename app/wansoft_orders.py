@@ -19,12 +19,13 @@ from fastapi import HTTPException
 from .mappers import ID_MAPPING, PRODUCT_TO_MODIFIER_MAPPING, SODA_MODIFIER_MAPPING
 from .file_operations import get_mexico_time, save_order_to_file
 from .aws_client import send_order_to_aws, cancel_order_in_aws, extract_customer_phone_from_order
-from .business_config import get_business_credentials, validate_business_id
+from .business_config import get_business_credentials
 from .whatsapp_backend import send_order_creation_whatsapp, send_order_cancellation_whatsapp
+from .phone_utils import normalize_phone_for_wansoft
 
 
 # Dev mode - controls whether orders are actually sent to Wansoft
-DEV_MODE = os.getenv("DEV_MODE", "false").lower() == "true"
+DEV_MODE_WANSOFT = os.getenv("DEV_MODE_WANSOFT", "false").lower() == "true"
 
 
 async def crear_orden_wansoft(business_id: str, agent_order: Dict[str, Any], send_whatsapp: bool = True) -> Dict[str, Any]:
@@ -36,8 +37,8 @@ async def crear_orden_wansoft(business_id: str, agent_order: Dict[str, Any], sen
         agent_order: Order data in agent format
         send_whatsapp: Whether to send WhatsApp notification (default: True)
     
-    Translates agent order format to Wansoft format and sends to their API
-    Respects DEV_MODE setting for testing
+    Translates agent order format to Wansoft format and sends to their API.
+    Respects DEV_MODE_WANSOFT setting for testing.
     """
     try:
         # Get business-specific Wansoft credentials
@@ -154,15 +155,10 @@ async def crear_orden_wansoft(business_id: str, agent_order: Dict[str, Any], sen
                 # Type 0=restaurante, 1=takeaway, 2=pickup, 3=delivery, 4=catering, 5=delivery alternativo
                 "order_type": str(order_type),
                 "command": wansoft_commands,
-                "payments": {
-                    "quantity": f"{agent_order['summary']['total']:.2f}",
-                    "payment_form_code": "RIKOMX-EFECTIVO",
-                    "buck_change": "0.00",
-                },
                 "customer": {
                     "name": agent_order["customer"]["name"],
                     "email": agent_order["customer"].get("email", ""),
-                    "phone_number": agent_order["customer"]["phone"],
+                    "phone_number": normalize_phone_for_wansoft(agent_order["customer"]["phone"]),
                     "street": agent_order["customer"].get("street", ""),
                     "interior_number": agent_order["customer"].get("interior_number", ""),
                     "exterior_number": agent_order["customer"].get("exterior_number", ""),
@@ -183,6 +179,9 @@ async def crear_orden_wansoft(business_id: str, agent_order: Dict[str, Any], sen
         # Extract customer phone for AWS and WhatsApp
         customer_phone = extract_customer_phone_from_order(agent_order)
         
+        # Initialize whatsapp_result
+        whatsapp_result = None
+        
         if send_whatsapp:
             print(f"📱 Sending WhatsApp notification for order: {order_id}")
             whatsapp_result = await send_order_creation_whatsapp(
@@ -193,8 +192,13 @@ async def crear_orden_wansoft(business_id: str, agent_order: Dict[str, Any], sen
             )
         else:
             print(f"📱 WhatsApp notification skipped for order: {order_id}")
+            whatsapp_result = {
+                "status": "WhatsApp notification skipped",
+                "order_id": order_id,
+                "note": "send_whatsapp parameter was false"
+            }
         
-        if DEV_MODE:
+        if DEV_MODE_WANSOFT:
             print("--- DEV MODE: Orden NO enviada a Wansoft ---")
             # Still send to AWS in dev mode to test AWS integration
             aws_result = await send_order_to_aws(order_id, final_payload, customer_phone, business_id)
@@ -229,16 +233,40 @@ async def crear_orden_wansoft(business_id: str, agent_order: Dict[str, Any], sen
                 }
 
     except KeyError as e:
+        # Ensure whatsapp_result is defined even in error cases
+        if 'whatsapp_result' not in locals():
+            whatsapp_result = {
+                "status": "WhatsApp notification failed due to order processing error",
+                "order_id": "unknown",
+                "error": f"Missing key: {e}"
+            }
+        
         raise HTTPException(
             status_code=400,
             detail=f"Falta una clave requerida en el JSON de la orden: {e}",
         )
     except httpx.HTTPStatusError as e:
+        # Ensure whatsapp_result is defined even in error cases
+        if 'whatsapp_result' not in locals():
+            whatsapp_result = {
+                "status": "WhatsApp notification failed due to Wansoft error",
+                "order_id": "unknown",
+                "error": f"Wansoft HTTP error: {e.response.status_code}"
+            }
+        
         raise HTTPException(
             status_code=e.response.status_code,
             detail=f"Error de Wansoft: {e.response.status_code}. Respuesta: {e.response.text}",
         )
     except httpx.RequestError as e:
+        # Ensure whatsapp_result is defined even in error cases
+        if 'whatsapp_result' not in locals():
+            whatsapp_result = {
+                "status": "WhatsApp notification failed due to connection error",
+                "order_id": "unknown",
+                "error": f"Connection error: {str(e)}"
+            }
+        
         raise HTTPException(
             status_code=503, detail=f"Error de conexión con Wansoft: {str(e)}"
         )
@@ -290,8 +318,13 @@ async def cancelar_orden_wansoft(business_id: str, order_id: str, customer_phone
             )
         else:
             print(f"📱 WhatsApp cancellation notification skipped for order: {order_id}")
+            whatsapp_result = {
+                "status": "WhatsApp cancellation notification skipped",
+                "order_id": order_id,
+                "note": "send_whatsapp parameter was false"
+            }
         
-        if DEV_MODE:
+        if DEV_MODE_WANSOFT:
             print("--- DEV MODE: Cancelación NO enviada a Wansoft ---")
             # Still cancel in AWS in dev mode to test AWS integration
             aws_result = await cancel_order_in_aws(order_id, business_id)
@@ -326,11 +359,27 @@ async def cancelar_orden_wansoft(business_id: str, order_id: str, customer_phone
                 }
 
     except httpx.HTTPStatusError as e:
+        # Ensure whatsapp_result is defined even in error cases
+        if 'whatsapp_result' not in locals():
+            whatsapp_result = {
+                "status": "WhatsApp cancellation notification failed due to Wansoft error",
+                "order_id": order_id,
+                "error": f"Wansoft HTTP error: {e.response.status_code}"
+            }
+        
         raise HTTPException(
             status_code=e.response.status_code,
             detail=f"Error de Wansoft al cancelar: {e.response.status_code}. Respuesta: {e.response.text}",
         )
     except httpx.RequestError as e:
+        # Ensure whatsapp_result is defined even in error cases
+        if 'whatsapp_result' not in locals():
+            whatsapp_result = {
+                "status": "WhatsApp cancellation notification failed due to connection error",
+                "order_id": order_id,
+                "error": f"Connection error: {str(e)}"
+            }
+        
         raise HTTPException(
             status_code=503, detail=f"Error de conexión con Wansoft al cancelar: {str(e)}"
         )

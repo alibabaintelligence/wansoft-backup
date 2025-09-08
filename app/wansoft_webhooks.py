@@ -123,15 +123,32 @@ async def process_order_status_webhook(data: Dict[str, Any]) -> Dict[str, Any]:
         # Update order status in AWS backend
         aws_result = await update_order_status_in_aws(order_id, status.lower() if status != "UNKNOWN" else "unknown", business_id)
         
-        # Send WhatsApp notification for status update
-        # Note: We need customer phone for WhatsApp, but it's not available in webhook
-        # This would need to be retrieved from the order or AWS backend
-        # For now, we'll skip WhatsApp if phone is not available
-        whatsapp_result = {
-            "status": "WhatsApp notification skipped - customer phone not available for status update",
-            "order_id": order_id,
-            "note": "Customer phone needed for WhatsApp notification"
-        }
+        # Extract customer phone from AWS response for WhatsApp notification
+        customer_phone = None
+        if aws_result.get("status", "").startswith("Order status updated in AWS successfully"):
+            # AWS returns order data including customer_full_phone_number
+            aws_response = aws_result.get("aws_response", {})
+            if isinstance(aws_response, dict) and "data" in aws_response:
+                order_data = aws_response.get("data", {}).get("order", {})
+                customer_phone = order_data.get("customer_full_phone_number")
+                print(f"📱 Retrieved customer phone from AWS: {customer_phone}")
+            else:
+                print(f"⚠️ AWS response structure unexpected: {aws_response}")
+        else:
+            print(f"⚠️ AWS update failed, cannot retrieve customer phone: {aws_result.get('status')}")
+        
+        # Send WhatsApp notification if we have the customer phone
+        if customer_phone:
+            print(f"📱 Sending WhatsApp status update notification to: {customer_phone}")
+            whatsapp_result = await send_order_status_update_whatsapp(
+                customer_phone, order_id, status.lower() if status != "UNKNOWN" else "unknown", business_id
+            )
+        else:
+            whatsapp_result = {
+                "status": "WhatsApp notification skipped - customer phone not available",
+                "order_id": order_id,
+                "note": "Customer phone could not be retrieved from AWS response"
+            }
         
         # Save with enhanced processing info including AWS result and WhatsApp result
         save_webhook_to_file({
